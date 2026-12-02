@@ -116,6 +116,9 @@ const graph = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} scroll-smooth scroll-pt-24 motion-reduce:scroll-auto [scrollbar-color:rgb(28_47_110/0.3)_transparent]`}>
+      <head>
+        <script async src="https://cdn.flawpin.com/v1/loader.js" data-project-key="pk_live_BP7CY5QWd4s4oj0t28uf"></script>
+      </head>
       <body className="overflow-x-clip bg-envelope font-sans text-base leading-[1.6] text-ink caret-stamp antialiased selection:bg-ink selection:text-paper">
         <a
           href="#main"

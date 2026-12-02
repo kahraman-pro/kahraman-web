@@ -48,6 +48,7 @@ I work alone, so you talk to me directly and I do the work myself. No account ma
 | Project | |
 | --- | --- |
 | [**SetupBook**](https://kahraman.pro/work/setupbook) | A live trading journal with an AI coach built on the Gemini API, 16 broker integrations, payments and 9 languages. Designed and built solo. [setupbook.io](https://setupbook.io) |
+| [**flawpin**](https://kahraman.pro/work/flawpin) | A live bug reporting tool: a widget that captures screenshots, console and network logs and session replay, with a developer panel and no per-seat pricing. Built solo. [flawpin.com](https://flawpin.com) |
 | [**Software for retail brands**](https://kahraman.pro/work/retail-ecommerce) | Stores, backend services, 15+ integrations and a move of 8 sites to microservices. LCP from 3.8 s to 1.5 s, mobile Lighthouse from 52 to 86. |
 | [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. [markethours.live](https://markethours.live) |
 | [**Passport.AI**](https://kahraman.pro/work/passport-ai) | An ID and passport photo app with on-device face checks and AI retouching, for 250 countries. |

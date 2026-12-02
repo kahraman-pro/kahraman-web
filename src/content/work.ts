@@ -60,6 +60,42 @@ export const projects: Project[] = [
     ]),
   },
   {
+    slug: "flawpin",
+    metaDescription: "flawpin: a bug reporting widget that captures screenshots, console and network logs and session replay, with a developer panel and no per-seat pricing. Built solo.",
+    name: "flawpin",
+    kind: "SaaS product, bug reporting",
+    year: "2026",
+    summary:
+      "A bug reporting tool for websites. One script tag adds a widget where a visitor marks the problem on a screenshot, and the developer gets the report with console logs, network errors, steps and a replay of the seconds before it.",
+    cover: "/work/flawpin/cover.jpg",
+    coverAlt:
+      "flawpin in a browser and on a phone: a bug report in the inbox with its screenshot, environment, page and user details",
+    challenge:
+      "Bug reports from visitors say \"it does not work\" and nothing else. The developer then asks for the browser, the page, the steps and a screenshot, and the visitor is gone. The tools that fix this charge per seat or ship a heavy script, which is hard to justify on a small site.",
+    approach:
+      "A Preact widget in a Shadow DOM, so it cannot clash with the host page's styles, loaded by a script of about 3 kB. The visitor marks the screenshot, and the report carries the console, network calls, steps and an rrweb replay, with private fields blurred or left out. The panel, the API and the marketing site are one Next.js app on Firebase, with every read and write going through the server and a permission check. Replays play in a sandboxed iframe, Gemini writes short summaries of a report's logs, and plans and payments run on Paddle.",
+    outcome:
+      "flawpin is live at flawpin.com with a free plan, a kanban board, Slack, Discord, Jira and webhook integrations, light and dark themes and no per-seat pricing, in English, Turkish, German and Spanish. I designed and built it alone, as founder and full stack developer.",
+    markers: ["SCREENSHOT, LOGS AND REPLAY", "NO PER-SEAT PRICING", "ONE SCRIPT TAG, ABOUT 3 KB"],
+    facts: [
+      { label: "Year", value: "2026" },
+      { label: "Platform", value: "Web, with a widget for any site" },
+      { label: "Built with", value: "Next.js, TypeScript, Preact, Firebase, Gemini, Paddle" },
+      { label: "My role", value: "Founder, design, development" },
+      { label: "Status", value: "Live" },
+    ],
+    link: { href: "https://flawpin.com", label: "flawpin.com" },
+    gallery: g("flawpin", [
+      "The flawpin home page: the pitch, the free plan and a bug report with its timeline",
+      "A bug report in the inbox: screenshot, environment, page, user data and activity",
+      "The replay of the seconds before a report, with console, network and error logs",
+      "The kanban board with reports by status and priority, dark theme",
+      "Widget settings: position, accent colour, button label and a live preview",
+      "Notifications for new reports, assignments and mentions, dark theme",
+      "The pricing page: Free, Basic, Pro and Premium with unlimited team members",
+    ]),
+  },
+  {
     slug: "retail-ecommerce",
     metaDescription: "Stores, backend services, 15+ integrations and a move of 8 sites to microservices for 15 retail brands with about 3M monthly visits.",
     name: "Retail ecommerce",

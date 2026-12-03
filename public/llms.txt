@@ -11,7 +11,7 @@
 
 ## Work
 - [SetupBook](https://kahraman.pro/work/setupbook): live trading journal with an AI coach (Gemini API), 16 broker integrations, payments and 9 languages. Built solo.
-- [flawpin](https://kahraman.pro/work/flawpin): live bug reporting widget with screenshots, console and network logs and session replay, plus a developer panel, no per-seat pricing. Built solo.
+- [flawpin](https://kahraman.pro/work/flawpin): live bug reporting tool: a widget with screenshots, console and network logs and session replay, auto-capture for errors nobody reports, a Chrome extension for the team and an MCP server for AI coding agents. Built solo.
 - [Software for retail brands](https://kahraman.pro/work/retail-ecommerce): stores, backend services, 15+ API integrations and migration of 8 sites to microservices for 15 brands, about 3M monthly visits.
 - [Market Hours](https://kahraman.pro/work/market-hours): live world map of open stock exchanges and forex sessions, with alarms.
 - [PreChart](https://kahraman.pro/work/prechart): AI chart analysis drawn on top of your own chart screenshot, with the price axis calibrated on the phone.

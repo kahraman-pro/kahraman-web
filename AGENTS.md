@@ -10,3 +10,11 @@
 - One named session per task; `agent-browser --session <task> close` when done.
 - Never type passwords, card numbers, API keys or 2FA codes; the owner signs in.
 - Missing on a machine: `brew install agent-browser && agent-browser install`.
+
+## Skills (.agents/skills)
+
+Project skills live in `.agents/skills/<name>/SKILL.md`. Claude Code does not load that folder by itself, so:
+
+- At the start of every task, list `.agents/skills/` and read the `SKILL.md` of each skill whose `description` fits the task. Follow it as you would a loaded skill; open its `references/`, `examples/` or `scripts/` only when it points to them.
+- When a skill applies, it takes precedence over general habits; when two apply, read both.
+- Add or update skills only under `.agents/skills/`. Never create `.claude/skills/`.

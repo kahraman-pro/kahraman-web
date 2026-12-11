@@ -155,14 +155,14 @@ export const projects: Project[] = [
   },
   {
     slug: "passport-ai",
-    metaDescription: "Passport.AI: an ID and passport photo app with on-device face checks, AI retouching with Gemini and print-ready exports for 250 countries.",
-    name: "Passport.AI",
+    metaDescription: "Passport AI: an ID and passport photo app with on-device face checks, AI retouching with Gemini and print-ready exports for 250 countries.",
+    name: "Passport AI",
     kind: "AI mobile app, photo",
     year: "2026",
     summary:
       "A photo studio for passport, ID and visa pictures: the face is checked on the phone, then a Gemini image model applies background, outfit and retouching, cropped to the exact size of the document.",
     cover: "/work/passport-ai/cover.png",
-    coverAlt: "Passport.AI cover with three phone screens: welcome, style step and finished result",
+    coverAlt: "Passport AI cover with three phone screens: welcome, style step and finished result",
     challenge:
       "An ID photo can be turned down for small things: uneven light, a tilted head, the wrong background, a size that is slightly off. The brief was to catch those problems before any credits are spent and return a file cropped to the exact size of the chosen document.",
     approach:

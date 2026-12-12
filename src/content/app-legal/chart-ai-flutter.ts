@@ -95,7 +95,7 @@ app.terms = [
   accountSection('You can use PreChart without signing up, with an anonymous ID. If you delete the app before linking an account, we may not be able to restore your plan; use “Restore purchases” with the same store account.'),
   subscriptionSection(app, {
     plans: 'PreChart is free to try with **1 full analysis and 3 chat messages**, no signup. **PreChart Pro** is an auto-renewing subscription (weekly, monthly or yearly) that raises the limit to **10 analyses and 50 chat messages per day**. Plans, their prices and what they include are shown in the app before you buy.',
-    extra: 'The monthly and yearly plans include a **3-day free trial**; the weekly plan has none. A free trial is available once per subscriber. We send a reminder before the trial ends.',
+    extra: 'The monthly and yearly plans include a **3-day free trial**; the weekly plan has none. A free trial is available once per subscriber.',
   }),
   refundsSection(),
   {

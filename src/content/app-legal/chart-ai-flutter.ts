@@ -36,9 +36,9 @@ app.privacy = [
     heading: 'Other data we collect',
     body: `**Anonymous ID and account.** You can use the app without signing up: it creates an anonymous ID (Firebase Authentication). If you choose to link an account, we also store the sign-in method and the email address, using Apple, Google, or your email address with a password or with a sign-in link we email you. Passwords are handled by Firebase Authentication; we never see them, or your Apple or Google password.
 
-**Usage counters.** Our server counts how many analyses and chat messages your ID has used, in total and per day, and how much AI processing (tokens) they used, to apply your plan's limits, prevent abuse and manage costs. Short-lived rate-limit records protect the service from bursts of requests.
+**Usage counters.** Our server records how many analyses and chat messages your ID has used and the credits they cost, and how much AI processing (tokens) they used, to charge credits correctly, prevent abuse and manage costs. Short-lived rate-limit records protect the service from bursts of requests.
 
-**Plan and credits.** Your plan and its renewal status, through RevenueCat, and your credit balance, stored on our server under your user ID. Payment details stay with Apple or Google; we never receive card numbers.
+**Plan and credits.** Your plan and its renewal status, through RevenueCat, and your credit balance (your plan's allowance for the current period and the credits you bought or got for free), stored on our server under your user ID. Payment details stay with Apple or Google; we never receive card numbers.
 
 **Price alerts.** For each alert you set: the symbol and market, the price, whether it triggers above or below it, its name (for example “upper resistance”), the analysis it came from, the app language, and when and at what price it triggered.
 
@@ -76,7 +76,7 @@ The app has no advertising. Camera and photo library access are used only when y
     heading: 'How we use it',
     body: `- To produce the analysis and answer your questions about a chart.
 - To show live prices and send the price alerts you set.
-- To apply your plan's limits and your credits, and keep the service secure.
+- To manage your credits and your plan's allowance, and keep the service secure.
 - To verify your subscription and purchases and give you access to Pro.
 - To find and fix crashes and improve the app, and to review analyses you report.
 - To answer your support requests.`,
@@ -123,14 +123,15 @@ app.terms = [
   licenseSection(),
   accountSection('You can use PreChart without signing up, with an anonymous ID. Your credits and alerts are tied to that ID: if you delete the app or sign out before linking an account (Apple, Google or email), we can\'t restore them. A subscription can be brought back with “Restore purchases” using the same store account.'),
   subscriptionSection(app, {
-    plans: 'PreChart is free to try with **1 full analysis and 3 chat messages**, no signup. **PreChart Pro** is an auto-renewing subscription, offered weekly, monthly or yearly. Pro is for personal use, with a fair-use limit of **up to 10 analyses and 50 chat messages per day**. You can also buy one-time **credit packs**, with or without Pro. Plans, credit packs, their prices and what they include are shown in the app before you buy.',
-    extra: 'Only the yearly plan includes a **3-day free trial**; the weekly and monthly plans have none. A free trial is available once per subscriber.',
+    plans: 'PreChart runs on **credits** (see below). You start with **10 free credits**, once, with no signup. **PreChart Pro** is an auto-renewing subscription, offered weekly, monthly or yearly, that includes a credit allowance: **50 credits per week** on the weekly plan, and **200 credits per month** on the monthly and the yearly plan. You can also buy one-time **credit packs**, with or without Pro. Plans, credit packs, their prices and what they include are shown in the app before you buy.',
+    extra: 'Only the yearly plan includes a **3-day free trial**, which comes with 25 credits; the weekly and monthly plans have none. A free trial is available once per subscriber.',
   }),
   {
     heading: 'Credits',
-    body: `- Credit packs (for example 5, 20 or 60 credits) are one-time purchases made through Apple or Google and processed by RevenueCat. They don't renew.
-- One credit gives you **one analysis and 5 chat messages**.
-- Your balance is kept on our server under your PreChart account. Credits don't expire while your account exists.
+    body: `- Credits are spent when you use the AI: **a chart analysis costs 5 credits**, each extra timeframe chart added to it **2 more credits**, and **each chat question 1 credit**. The cost is shown in the app. Requests that fail are not charged.
+- **Plan allowance.** Your subscription's credits are renewed at the start of each billing period (each week on the weekly plan, each month on the monthly and yearly plans). Unused allowance doesn't roll over: it ends when the period or the plan ends. The allowance is used before your purchased credits.
+- **Credit packs** (25, 100 or 300 credits) are one-time purchases made through Apple or Google and processed by RevenueCat. They don't renew. **Purchased credits never expire** while your account exists. The 10 free starting credits are given once per account.
+- Your balance is kept on our server under your PreChart account.
 - Credits have no cash value and can't be sold, transferred to another account or exchanged for money.
 - Credits are tied to your PreChart account, not to your store account, so “Restore purchases” doesn't bring them back. If you use the app anonymously and delete it or sign out without linking an account, your credits can be lost. Deleting your account deletes your remaining credits.
 - Refunds for credit packs follow Apple's and Google's refund policies. If a payment is refunded or reversed, we may remove the credits it added. We may correct balances that are wrong because of an error or abuse.`,
@@ -154,7 +155,7 @@ Price alerts are checked about once a minute and sent as push notifications. Del
   },
   acceptableUseSection([
     'send images that contain other people\'s personal data or account details without their permission',
-    'send automated or bulk requests, or work around the daily limits or the credit system',
+    'send automated or bulk requests, or work around the credit system',
     'use the app to present its output as advice from a licensed adviser, or to sell it as such',
   ]),
   ipSection(),
@@ -203,12 +204,12 @@ app.support = supportSections(app, {
       a: 'Add a screenshot of your chart, crop it and hide anything private. The app reads the symbol, timeframe and price axis on your phone and asks you to confirm them. With your consent, the cropped image goes to the AI, and the levels, zones and scenarios are drawn on top of your chart. Then you can ask questions about it in the chat. It describes the chart; it isn\'t investment advice.',
     },
     {
-      q: 'Plans and limits',
-      a: 'You start free with 1 full analysis and 3 chat messages, no signup. PreChart Pro is weekly, monthly or yearly; only the yearly plan has a 3-day free trial. Pro has a fair-use limit of up to 10 analyses and 50 chat messages per day, which resets at 00:00 UTC.',
+      q: 'Credits and plans',
+      a: 'Everything runs on credits: a chart analysis costs 5 credits, each extra timeframe chart 2 more, and each chat question 1. Failed requests aren\'t charged. You start with 10 free credits, no signup. PreChart Pro includes 50 credits a week (weekly plan) or 200 credits a month (monthly and yearly plans); the allowance refills at the start of each billing period and unused allowance doesn\'t carry over. Only the yearly plan has a 3-day free trial, with 25 credits.',
     },
     {
-      q: 'How credits work',
-      a: 'Credit packs (5, 20 or 60 credits) are one-time purchases. One credit gives one analysis and 5 chat messages. Credits don\'t expire, have no cash value and are tied to your PreChart account, not to your store account, so “Restore purchases” doesn\'t bring them back. If you use the app without an account, link Apple, Google or email in **Settings › Account** to keep your credits when you change phones or reinstall.',
+      q: 'Buying credits',
+      a: 'Credit packs (25, 100 or 300 credits) are one-time purchases, with or without Pro. Your plan\'s allowance is used first, then purchased credits. Purchased credits never expire, have no cash value and are tied to your PreChart account, not to your store account, so “Restore purchases” doesn\'t bring them back. If you use the app without an account, link Apple, Google or email in **Settings › Account** to keep your credits when you change phones or reinstall.',
     },
     {
       q: 'Live prices and price alerts',

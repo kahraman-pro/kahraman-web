@@ -13,77 +13,106 @@ const app: App = {
   project: 'prechart',
   name: 'PreChart',
   platforms: 'iOS and Android',
-  updated: '2026-11-28',
+  updated: '2026-12-16',
 };
 
 app.privacy = [
   privacyIntro(app, 'PreChart reads a screenshot of your own chart and draws the analysis on top of it. Because the chart image is sent to an AI service, this policy explains exactly when that happens and what is kept.'),
   {
     heading: 'Your charts',
-    body: `**Your charts stay on your phone.** The original screenshot, the analysis result and your chat with the app are saved on your device only, in the app's storage. There is no cloud backup of them, and they stay until you delete them.
+    body: `**Your charts stay on your phone.** The original screenshot, the analysis result and your chat with the app are saved on your device only, in the app's storage. We don't keep a cloud copy of them, and they stay until you delete them.
 
 **The chart is read on your phone first.** Before anything is sent, the app reads the symbol, timeframe and price axis on the device with Google's ML Kit text recognition, and calculates the price scale itself. You confirm or correct that reading. Image information such as location (EXIF) is removed from the copy that is prepared for analysis.
 
-**The image is sent for analysis only with your consent.** When you ask for an analysis, a reduced copy of the image you approved, after your crop and any areas you hid, is sent to our server function and from there to Google's Gemini API, which returns the levels, zones and scenarios. The app asks for your explicit permission on a consent screen before the first analysis. The same applies to the image and your question when you chat about a chart. The image is processed in memory to produce the answer and is **not stored** by us afterwards; our servers don't write the image to logs.
+**The image is sent for analysis only with your consent.** When you ask for an analysis, a reduced copy (at most 1600 pixels on its longest side) of the image you approved, after your crop and any areas you hid, is sent to our server function and from there to Google's Gemini API, which returns the levels, zones and scenarios. If you add charts of other timeframes, those images are sent the same way. The app asks for your explicit permission on a consent screen before the first analysis. Images are processed in memory to produce the answer and are **not stored** by us afterwards; our servers don't write them to logs.
 
-**You can withdraw consent** at any time in **Settings › Data & privacy**. New analyses are then unavailable, and your history stays on your device.
+**What goes with the image.** The symbol, timeframe and market you confirmed, the analysis style, tone and language you chose, your own checklist rules, and your trader profile if you filled it in (trading style, direction preference and your note). When you chat about a chart, the app sends the analysis, the conversation so far, your message, the prices of the levels and any levels you drew. These are used only to produce that answer and aren't stored on our servers.
 
-**Hide what is private.** The crop screen lets you cut the picture down and cover details such as an account number, balance or name before it is sent. Please do that: anything left visible in the image is sent to the AI service.`,
+**You can withdraw consent** at any time in **Settings › Data and privacy**. New analyses are then unavailable, and your history stays on your device.
+
+**Hide what is private.** The crop screen lets you cut the picture down and cover details such as an account number, balance or name before it is sent. Please do that: anything left visible in the image is sent to the AI service. For the same reason, don't put personal details in your profile note or chat messages.`,
   },
   {
     heading: 'Other data we collect',
-    body: `**Anonymous ID and account.** You can use the app without signing up: it creates an anonymous ID (Firebase Authentication). If you choose to link an account, we also store the sign-in method and the email address you give us, using Google, Apple or an emailed sign-in link. Passwords are not used for that, and we never see your Google or Apple password.
+    body: `**Anonymous ID and account.** You can use the app without signing up: it creates an anonymous ID (Firebase Authentication). If you choose to link an account, we also store the sign-in method and the email address, using Apple, Google, or your email address with a password or with a sign-in link we email you. Passwords are handled by Firebase Authentication; we never see them, or your Apple or Google password.
 
-**Usage counter.** Our server keeps how many analyses and chat messages your ID has used today, to apply the daily limits and prevent abuse.
+**Usage counters.** Our server counts how many analyses and chat messages your ID has used, in total and per day, and how much AI processing (tokens) they used, to apply your plan's limits, prevent abuse and manage costs. Short-lived rate-limit records protect the service from bursts of requests.
 
-**Subscription status.** Your plan and its renewal status, through RevenueCat, linked to your anonymous ID. Payment details stay with Apple or Google; we never receive card numbers.
+**Plan and credits.** Your plan and its renewal status, through RevenueCat, and your credit balance, stored on our server under your user ID. Payment details stay with Apple or Google; we never receive card numbers.
 
-**Reports.** If you report an analysis that looks wrong, the report is sent from within the app so we can look at it.
+**Price alerts.** For each alert you set: the symbol and market, the price, whether it triggers above or below it, its name (for example “upper resistance”), the analysis it came from, the app language, and when and at what price it triggered.
 
-**Usage and crash logs.** Firebase Analytics and Crashlytics record events and crashes (which screens were used, device model, app version, error details). They don't contain your chart images or chat text.
+**Notifications.** If you allow notifications, a push token for your device (Firebase Cloud Messaging), the platform (iOS or Android) and the app language, stored under your user ID so we can send your price alerts. Turning price alerts off in **Settings › Notifications** removes the token from our server.
 
-**App integrity.** Firebase App Check (Play Integrity on Android, App Attest on iOS) checks that requests come from the genuine app.
+**Live prices.** For the watchlist, alerts and the live price on an analysis, the app sends the symbols to our server, which fetches the price from Binance's public market data API and keeps a short cache per symbol, not linked to you. Only crypto pairs are supported for now; forex, stock and index prices are not available.
 
-**Settings on your device.** Language, theme and your analysis preferences.
+**Support requests.** If you write to us from the in-app support form, we receive the topic, your message, the email address you want the reply sent to, and details that help us answer: app version, operating system, device model, language, your plan, your user ID and, if you choose to include it, the ID of your last analysis. We use them only to answer your request.
+
+**Reports.** If you report an analysis or a chat answer that looks wrong, we receive the reason, your note, a short text summary of the output and the analysis ID. The image is not sent.
+
+**Usage and crash logs.** Firebase Analytics records a few events (for example that a chart was added, a reading was confirmed or corrected, an analysis was shown or failed, the paywall was shown), and Crashlytics records crashes (device model, app version, error details). They don't contain your chart images or chat text.
+
+**App integrity.** Firebase App Check (Play Integrity on Android, App Attest or DeviceCheck on iOS) checks that requests come from the genuine app.
+
+**Server logs.** Our server functions log errors and timings with your user ID, never the image or chat text.
 
 The app has no advertising. Camera and photo library access are used only when you take or pick a chart.`,
   },
   {
+    heading: 'What stays on your device',
+    body: `These features work on your phone, and their data is stored only there. We don't receive it or back it up:
+
+- your analysis history, charts and chats, tags and the outcomes you mark;
+- the trade journal and paper trades, including trades you import or export as CSV;
+- your watchlist (only the symbols are sent to our server to get prices);
+- statistics and coaching, calculated on the device from your history and journal;
+- the calculators (risk, pip, lot, liquidation, breakeven, Fibonacci);
+- academy progress: lessons done, quiz results, XP and streak;
+- prop firm rules, your checklist rules, your trader profile and AI settings, and your preferences such as language and theme.
+
+**Widgets and Live Activities.** If you add the PreChart home screen widget (iOS and Android), the app saves the symbol, timeframe, direction and a short summary of your latest analysis in storage on your phone that the widget reads. If you pin a live price to the lock screen (a Live Activity on iOS, an ongoing notification on Android), it shows the symbol and its latest price, updated while the app is open. Nothing is sent to us to display them.`,
+  },
+  {
     heading: 'How we use it',
     body: `- To produce the analysis and answer your questions about a chart.
-- To apply the daily limits of your plan and keep the service secure.
-- To verify your subscription and give you access to Pro.
+- To show live prices and send the price alerts you set.
+- To apply your plan's limits and your credits, and keep the service secure.
+- To verify your subscription and purchases and give you access to Pro.
 - To find and fix crashes and improve the app, and to review analyses you report.
 - To answer your support requests.`,
   },
   legalBasesSection([
-    `**Contract** — to provide the service you asked for: the analysis, chat, daily limits and your plan, as described in the [terms](${docPath('terms', app)}).`,
-    '**Explicit consent** — for sending your chart image to the AI service. You give it on the in-app consent screen and can withdraw it in Settings › Data & privacy.',
-    '**Legitimate interests** — to keep the service secure, prevent abuse, measure stability and improve the app. You can object at any time.',
+    `**Contract** — to provide the service you asked for: the analysis, chat, live prices, price alerts, your plan and credits, as described in the [terms](${docPath('terms', app)}).`,
+    '**Explicit consent** — for sending your chart image to the AI service. You give it on the in-app consent screen and can withdraw it in Settings › Data and privacy.',
+    '**Consent** — for push notifications, which you can turn off in the app or in your device settings.',
+    '**Legitimate interests** — to keep the service secure, prevent abuse, measure stability and costs, improve the app and answer support requests. You can object at any time.',
     '**Legal obligation** — to keep purchase records required by tax and accounting law and to answer lawful requests.',
   ]),
   noSelling('- We don\'t store your chart images, and Google processes them under its paid Gemini API terms, which don\'t allow it to use them to train its models.'),
   processorsSection([
     { name: 'Google Gemini API', role: 'reads the chart image you approve and produces the analysis and chat answers; the image is not stored by us', data: 'Google LLC' },
-    { name: 'Google Firebase / Google Cloud', role: 'anonymous sign-in (Authentication), usage counters (Cloud Firestore), server functions (Cloud Functions), App Check, Remote Config, Analytics and Crashlytics', data: 'Google LLC / Google Ireland Ltd.' },
-    { name: 'RevenueCat', role: 'manages subscriptions and plan status', data: 'RevenueCat, Inc., USA' },
-    { name: 'Apple and Google', role: 'sign-in with Apple or Google if you link an account, and payment for plans bought in the App Store or Google Play' },
-  ]),
-  transfersSection('Our server functions and usage counters are hosted by Google Cloud in the European Union (Belgium, europe-west1). The chart image you send is processed by Google\'s Gemini API, and Firebase and RevenueCat may process data in the United States and other countries where they operate.'),
+    { name: 'Google Firebase / Google Cloud', role: 'sign-in (Authentication), database for usage counters, credits, price alerts, device tokens, reports and support requests (Cloud Firestore), server functions (Cloud Functions), push notifications (Cloud Messaging), App Check, Remote Config, Analytics and Crashlytics', data: 'Google LLC / Google Ireland Ltd.' },
+    { name: 'RevenueCat', role: 'manages subscriptions, credit pack purchases and plan status', data: 'RevenueCat, Inc., USA' },
+    { name: 'Apple and Google', role: 'sign-in with Apple or Google if you link an account, delivery of push notifications, and payment for plans and credit packs bought in the App Store or Google Play' },
+  ], 'Live crypto prices come from **Binance**\'s public market data API. Our server asks it only for the price of a symbol; no data about you is sent to it.'),
+  transfersSection('Our server functions and database are hosted by Google Cloud in the European Union (Belgium, europe-west1). The chart image you send is processed by Google\'s Gemini API, and Firebase and RevenueCat may process data in the United States and other countries where they operate.'),
   {
     heading: 'How long we keep it',
-    body: `- **Chart images, analyses and chats**: on your device until you delete them. We don't keep the image on our servers after the answer is produced.
-- **Usage counter and plan records**: until you delete your account.
+    body: `- **Chart images, analyses, chats and everything else on your device**: until you delete them or the app. We don't keep the image on our servers after the answer is produced.
+- **Usage counters, plan records and credit balance**: until you delete your account.
+- **Price alerts**: until you delete them or your account. Alerts that have triggered stay in your list until you delete them.
+- **Push tokens**: until you turn price alert notifications off, the token stops working, or you delete your account.
+- **Support requests and reports**: up to 24 months after we handle them. If you delete your account, they are unlinked from it.
 - **Purchase records**: as long as tax and accounting law requires (Apple, Google and RevenueCat keep their own records under their policies).
 - **Analytics and crash logs**: for the standard retention period of Firebase.
 - **Server logs**: up to 30 days.`,
   },
-  rightsSection(app, `In the app you can delete your analyses in **Settings › Data & privacy** and delete your account in **Settings › Account › Delete account** ([how](${docPath('delete-account', app)})). To get a copy of the data we hold, or to use any other right, email us.`),
-  securitySection('The AI service is reached only through our server function, which checks your ID, your plan and App Check; no AI key is stored in the app.'),
+  rightsSection(app, `In the app you can export your analyses as a file and delete them in **Settings › Data and privacy**, delete price alerts in **My alerts**, and delete your account in **Settings › Account › Delete account** ([how](${docPath('delete-account', app)})). To get a copy of the data we hold on our servers, or to use any other right, email us.`),
+  securitySection('The AI service and price data are reached only through our server functions, which check your ID, your plan and App Check; no AI key is stored in the app, and the app can\'t read our database directly.'),
   childrenSection(18),
   {
     heading: 'Not investment advice',
-    body: 'PreChart describes the chart you give it. It does not give buy or sell signals, price targets or personal investment advice, and what it shows is not a recommendation.',
+    body: 'PreChart describes the chart you give it. It does not give buy or sell signals, price targets or personal investment advice, and what it shows, including live prices and price alerts, is not a recommendation.',
   },
   changesSection(),
   contactSection(app),
@@ -92,11 +121,20 @@ The app has no advertising. Camera and photo library access are used only when y
 app.terms = [
   termsIntro(app, 18),
   licenseSection(),
-  accountSection('You can use PreChart without signing up, with an anonymous ID. If you delete the app before linking an account, we may not be able to restore your plan; use “Restore purchases” with the same store account.'),
+  accountSection('You can use PreChart without signing up, with an anonymous ID. Your credits and alerts are tied to that ID: if you delete the app or sign out before linking an account (Apple, Google or email), we can\'t restore them. A subscription can be brought back with “Restore purchases” using the same store account.'),
   subscriptionSection(app, {
-    plans: 'PreChart is free to try with **1 full analysis and 3 chat messages**, no signup. **PreChart Pro** is an auto-renewing subscription (weekly, monthly or yearly) that raises the limit to **10 analyses and 50 chat messages per day**. Plans, their prices and what they include are shown in the app before you buy.',
-    extra: 'The monthly and yearly plans include a **3-day free trial**; the weekly plan has none. A free trial is available once per subscriber.',
+    plans: 'PreChart is free to try with **1 full analysis and 3 chat messages**, no signup. **PreChart Pro** is an auto-renewing subscription, offered weekly, monthly or yearly. Pro is for personal use, with a fair-use limit of **up to 10 analyses and 50 chat messages per day**. You can also buy one-time **credit packs**, with or without Pro. Plans, credit packs, their prices and what they include are shown in the app before you buy.',
+    extra: 'Only the yearly plan includes a **3-day free trial**; the weekly and monthly plans have none. A free trial is available once per subscriber.',
   }),
+  {
+    heading: 'Credits',
+    body: `- Credit packs (for example 5, 20 or 60 credits) are one-time purchases made through Apple or Google and processed by RevenueCat. They don't renew.
+- One credit gives you **one analysis and 5 chat messages**.
+- Your balance is kept on our server under your PreChart account. Credits don't expire while your account exists.
+- Credits have no cash value and can't be sold, transferred to another account or exchanged for money.
+- Credits are tied to your PreChart account, not to your store account, so “Restore purchases” doesn't bring them back. If you use the app anonymously and delete it or sign out without linking an account, your credits can be lost. Deleting your account deletes your remaining credits.
+- Refunds for credit packs follow Apple's and Google's refund policies. If a payment is refunded or reversed, we may remove the credits it added. We may correct balances that are wrong because of an error or abuse.`,
+  },
   refundsSection(),
   {
     heading: 'Not investment advice',
@@ -105,19 +143,25 @@ app.terms = [
 The analysis can be wrong or incomplete. Check the reading of the symbol, timeframe and price axis before you analyze, and check every level against your own chart.`,
   },
   {
+    heading: 'Live prices and price alerts',
+    body: `Live prices come from a third-party market data source through our server and are provided on a best-effort basis: they can be delayed, differ from your broker's prices or be unavailable. Only crypto pairs are supported for now.
+
+Price alerts are checked about once a minute and sent as push notifications. Delivery depends on the data source, our servers, Apple's and Google's notification services and your phone's settings (notification permission, battery saving, connectivity), so **we don't guarantee that an alert arrives on time or at all**. A price alert tells you that a level you chose was crossed; it is not a signal to trade. Don't rely on the app alone for time-critical decisions.`,
+  },
+  {
     heading: 'Your charts',
     body: 'You keep all rights to the charts you add and to the analyses made from them. You give us a limited license to process the image you approve only to produce the answer you asked for. You confirm that you have the right to use every image you add, and that you have hidden any personal data of others that you do not want processed.',
   },
   acceptableUseSection([
     'send images that contain other people\'s personal data or account details without their permission',
-    'send automated or bulk requests, or work around the daily limits',
+    'send automated or bulk requests, or work around the daily limits or the credit system',
     'use the app to present its output as advice from a licensed adviser, or to sell it as such',
   ]),
   ipSection(),
   availabilitySection(),
-  thirdPartySection('Apple, Google, Firebase, the Google Gemini API and RevenueCat'),
-  disclaimerSection('In particular, we don\'t warrant that an analysis is accurate or complete, or that it will lead to any result.'),
-  liabilitySection('To the extent the law permits, we accept no liability for losses arising from decisions made on the basis of an analysis.'),
+  thirdPartySection('Apple, Google, Firebase, the Google Gemini API, Binance\'s market data and RevenueCat'),
+  disclaimerSection('In particular, we don\'t warrant that an analysis, a live price or a price alert is accurate, complete or on time, or that it will lead to any result.'),
+  liabilitySection('To the extent the law permits, we accept no liability for losses arising from decisions made on the basis of an analysis, a live price or a price alert, or from an alert that arrives late or not at all.'),
   terminationSection(app),
   appleSection(),
   googlePlaySection(),
@@ -130,35 +174,53 @@ The analysis can be wrong or incomplete. Check the reading of the symbol, timefr
 app['delete-account'] = deletionSections(app, {
   steps: [
     'Open **Settings** and go to **Account**.',
-    'Tap **Delete account**.',
-    'Read what will be deleted and confirm. If you haven\'t signed in recently, the app may ask you to sign in again first.',
+    'Tap **Delete account** and read what will be deleted.',
+    'Type **DELETE** to confirm and tap **Permanently delete account**.',
   ],
-  beforeYouGo: 'Cancel an active plan in the App Store or Google Play first. Your analyses and chats live on your phone only, so export or share any you want to keep before you delete.',
+  beforeYouGo: 'Cancel an active plan in the App Store or Google Play first. Your analyses, chats and journal live on your phone only and are erased too, so export anything you want to keep (analyses in **Settings › Data and privacy › Export my data**, trades from the journal as CSV). Remaining credits are deleted with the account and can\'t be moved to another account.',
   deleted: [
-    'Your account: the anonymous ID and, if you linked one, the email address and sign-in method.',
-    'Your usage counter and plan records on our servers. This happens automatically when the account is deleted.',
+    'Your account: the anonymous ID and, if you linked one, the email address and sign-in methods.',
+    'Your usage counters (including AI usage counts), your plan records and your credit balance on our servers.',
+    'Your price alerts and the push tokens of your devices.',
+    'On this phone: your analysis history and chats, journal, watchlist, rules, trader profile, academy progress and settings.',
   ],
   kept: [
     '**Subscriptions and purchase records.** Apple, Google and RevenueCat keep the transaction history they need for billing, refunds and tax law. Deleting your account doesn\'t cancel a plan.',
-    '**Reports** you sent about an analysis, until we have handled them. Ask us by email to delete them sooner.',
+    '**Support requests and reports** you sent, unlinked from your account (your user ID is removed), up to 24 months after we handled them. A support request still contains the message and the reply email you gave; ask us by email to delete it sooner.',
     '**Analytics and crash logs**, which are not linked to your name, for the standard Firebase retention period.',
     '**Server logs**, up to 30 days.',
-    '**Copies on your device** — your analyses, chats and saved images — until you delete them or the app.',
+    '**Other copies** you made, such as exported files or shared images, and a home screen widget\'s last content, until you delete them or the app.',
   ],
-  timing: 'Deleting in the app takes effect immediately and can\'t be undone. Requests by email are completed within 30 days.',
-  partial: 'To remove your charts and analyses but keep your account, delete them in **Settings › Data & privacy**. The images are not stored on our servers, so this clears everything the app keeps.',
+  timing: 'Deleting in the app takes effect immediately and can\'t be undone. For security, our sign-in provider may refuse to delete an account you haven\'t signed in to recently; if your account still shows as linked after deleting, sign in again and repeat, or email us. Requests by email are completed within 30 days. Uninstalling the app does not delete your account.',
+  partial: 'To remove your history but keep your account, plan and credits, delete single analyses from your history, or use **Delete all analyses** in **Settings › Data and privacy**, which clears the analysis history and chats on this phone together with the journal and watchlist. The images are not stored on our servers. Price alerts can be deleted one by one in **My alerts**.',
 });
 
 app.support = supportSections(app, {
-  intro: 'Something wrong with an analysis, your plan or the app? Use the report button on the analysis screen, or email us.',
+  intro: 'Something wrong with an analysis, your plan or credits? Use the support form in **Settings › Help and feedback** (it adds your app version, device and plan so we can help faster), use the report button on the analysis screen, or email us.',
   faqs: [
+    {
+      q: 'How PreChart works',
+      a: 'Add a screenshot of your chart, crop it and hide anything private. The app reads the symbol, timeframe and price axis on your phone and asks you to confirm them. With your consent, the cropped image goes to the AI, and the levels, zones and scenarios are drawn on top of your chart. Then you can ask questions about it in the chat. It describes the chart; it isn\'t investment advice.',
+    },
+    {
+      q: 'Plans and limits',
+      a: 'You start free with 1 full analysis and 3 chat messages, no signup. PreChart Pro is weekly, monthly or yearly; only the yearly plan has a 3-day free trial. Pro has a fair-use limit of up to 10 analyses and 50 chat messages per day, which resets at 00:00 UTC.',
+    },
+    {
+      q: 'How credits work',
+      a: 'Credit packs (5, 20 or 60 credits) are one-time purchases. One credit gives one analysis and 5 chat messages. Credits don\'t expire, have no cash value and are tied to your PreChart account, not to your store account, so “Restore purchases” doesn\'t bring them back. If you use the app without an account, link Apple, Google or email in **Settings › Account** to keep your credits when you change phones or reinstall.',
+    },
+    {
+      q: 'Live prices and price alerts',
+      a: 'Live prices are available for crypto pairs only for now. To set an alert, tap a level on an analysis and choose **Set alert**; manage your alerts in **My alerts**. The free plan allows 2 active alerts, Pro 20. Allow notifications for PreChart and keep price alerts on in **Settings › Notifications**. Alerts are checked about once a minute and can arrive late, so don\'t rely on them alone.',
+    },
+    {
+      q: 'Widgets and the lock screen',
+      a: 'Add the PreChart widget from your home screen\'s widget list; it shows your latest analysis. On an analysis, tap the lock icon next to the live price to show it on the lock screen (a Live Activity on iPhone, an ongoing notification on Android). It updates while the app is open.',
+    },
     {
       q: 'The app read my chart wrongly',
       a: 'On the reading check screen you can correct the symbol and timeframe by hand. If the price axis could not be read, tap **Calibrate** and tap two prices on the chart. Use a screenshot that shows the whole price axis on the right.',
-    },
-    {
-      q: 'What the daily limits are',
-      a: 'The free trial is 1 full analysis and 3 chat messages. PreChart Pro gives 10 analyses and 50 chat messages per day.',
     },
     {
       q: 'An analysis looks wrong',

@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
           { source: "/:lang(tr|en)?/case-studies/:rest*", has, destination: "https://kahraman.pro/work", statusCode: 301 },
           { source: "/:lang(tr|en)?/:doc(privacy|terms|delete-account|support)/:app", has, destination: "https://kahraman.pro/:doc/:app", statusCode: 301 },
           { source: "/:lang(tr|en)?/:page(services|about|contact|blog|work|privacy)", has, destination: "https://kahraman.pro/:page", statusCode: 301 },
+          { source: "/robots.txt", has, destination: "https://kahraman.pro/robots.txt", statusCode: 301 },
           { source: "/:path*", has, destination: "https://kahraman.pro/", statusCode: 301 },
         ];
       }),

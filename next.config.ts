@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const ALAZ_HOSTS = ["alaz.pro", "www.alaz.pro"];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"] },
@@ -7,6 +9,20 @@ const nextConfig: NextConfig = {
     return [
       // One host for every URL, so canonical links, the sitemap and search consoles agree.
       { source: "/:path*", has: [{ type: "host", value: "www.kahraman.pro" }], destination: "https://kahraman.pro/:path*", permanent: true },
+      // The old studio domain (alaz.pro, www.alaz.pro) is parked on this site: every URL it had moves here for good,
+      // so search engines swap its results for these pages. Case studies keep their page; anything else lands home.
+      ...ALAZ_HOSTS.flatMap((value) => {
+        const has = [{ type: "host" as const, value }];
+        return [
+          { source: "/:lang(tr|en)?/case-studies/:slug(setupbook|flawpin|market-hours|prechart|retail-ecommerce)", has, destination: "https://kahraman.pro/work/:slug", permanent: true },
+          { source: "/:lang(tr|en)?/case-studies/:slug(passport|passport-ai|passport-id-photo)", has, destination: "https://kahraman.pro/work/passport-ai", permanent: true },
+          { source: "/:lang(tr|en)?/case-studies/:slug(english-vocabulary|english-vocabulary-words)", has, destination: "https://kahraman.pro/work/english-vocabulary", permanent: true },
+          { source: "/:lang(tr|en)?/case-studies/:rest*", has, destination: "https://kahraman.pro/work", permanent: true },
+          { source: "/:lang(tr|en)?/:doc(privacy|terms|delete-account|support)/:app", has, destination: "https://kahraman.pro/:doc/:app", permanent: true },
+          { source: "/:lang(tr|en)?/:page(services|about|contact|blog|work|privacy)", has, destination: "https://kahraman.pro/:page", permanent: true },
+          { source: "/:path*", has, destination: "https://kahraman.pro/", permanent: true },
+        ];
+      }),
       // Old SetupBook legal URLs (the repo was renamed) keep working.
       { source: "/:doc(privacy|terms|delete-account|support)/setupbook-flutter", destination: "/:doc/setupbook-reactnative", permanent: true },
       // People look for the site's terms at /terms.

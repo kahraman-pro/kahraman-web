@@ -14,13 +14,13 @@ const nextConfig: NextConfig = {
       ...ALAZ_HOSTS.flatMap((value) => {
         const has = [{ type: "host" as const, value }];
         return [
-          { source: "/:lang(tr|en)?/case-studies/:slug(setupbook|flawpin|market-hours|prechart|retail-ecommerce)", has, destination: "https://kahraman.pro/work/:slug", permanent: true },
-          { source: "/:lang(tr|en)?/case-studies/:slug(passport|passport-ai|passport-id-photo)", has, destination: "https://kahraman.pro/work/passport-ai", permanent: true },
-          { source: "/:lang(tr|en)?/case-studies/:slug(english-vocabulary|english-vocabulary-words)", has, destination: "https://kahraman.pro/work/english-vocabulary", permanent: true },
-          { source: "/:lang(tr|en)?/case-studies/:rest*", has, destination: "https://kahraman.pro/work", permanent: true },
-          { source: "/:lang(tr|en)?/:doc(privacy|terms|delete-account|support)/:app", has, destination: "https://kahraman.pro/:doc/:app", permanent: true },
-          { source: "/:lang(tr|en)?/:page(services|about|contact|blog|work|privacy)", has, destination: "https://kahraman.pro/:page", permanent: true },
-          { source: "/:path*", has, destination: "https://kahraman.pro/", permanent: true },
+          { source: "/:lang(tr|en)?/case-studies/:slug(setupbook|flawpin|market-hours|prechart|retail-ecommerce)", has, destination: "https://kahraman.pro/work/:slug", statusCode: 301 },
+          { source: "/:lang(tr|en)?/case-studies/:slug(passport|passport-ai|passport-id-photo)", has, destination: "https://kahraman.pro/work/passport-ai", statusCode: 301 },
+          { source: "/:lang(tr|en)?/case-studies/:slug(english-vocabulary|english-vocabulary-words)", has, destination: "https://kahraman.pro/work/english-vocabulary", statusCode: 301 },
+          { source: "/:lang(tr|en)?/case-studies/:rest*", has, destination: "https://kahraman.pro/work", statusCode: 301 },
+          { source: "/:lang(tr|en)?/:doc(privacy|terms|delete-account|support)/:app", has, destination: "https://kahraman.pro/:doc/:app", statusCode: 301 },
+          { source: "/:lang(tr|en)?/:page(services|about|contact|blog|work|privacy)", has, destination: "https://kahraman.pro/:page", statusCode: 301 },
+          { source: "/:path*", has, destination: "https://kahraman.pro/", statusCode: 301 },
         ];
       }),
       // Old SetupBook legal URLs (the repo was renamed) keep working.

@@ -123,14 +123,14 @@ app.terms = [
   licenseSection(),
   accountSection('You can use PreChart without signing up, with an anonymous ID. Your credits and alerts are tied to that ID: if you delete the app or sign out before linking an account (Apple, Google or email), we can\'t restore them. A subscription can be brought back with “Restore purchases” using the same store account.'),
   subscriptionSection(app, {
-    plans: 'PreChart runs on **credits** (see below). You start with **10 free credits**, once, with no signup. **PreChart Pro** is an auto-renewing subscription, offered weekly, monthly or yearly, that includes a credit allowance: **50 credits per week** on the weekly plan, and **200 credits per month** on the monthly and the yearly plan. You can also buy one-time **credit packs**, with or without Pro. Plans, credit packs, their prices and what they include are shown in the app before you buy.',
-    extra: 'Only the yearly plan includes a **3-day free trial**, which comes with 25 credits; the weekly and monthly plans have none. A free trial is available once per subscriber.',
+    plans: 'PreChart runs on **credits** (see below). The free plan includes no credits. **PreChart Pro** is an auto-renewing subscription, offered weekly, monthly, every 6 months or yearly, that includes a credit allowance: **50 credits per week** on the weekly plan, and **200 credits per month** on the monthly, 6-month and yearly plans. You can also buy one-time **credit packs**, with or without Pro. Plans, credit packs, their prices and what they include are shown in the app before you buy.',
+    extra: 'Only the 6-month and yearly plans include a **3-day free trial**, which comes with 25 credits; the weekly and monthly plans have none. A free trial is available once per subscriber.',
   }),
   {
     heading: 'Credits',
     body: `- Credits are spent when you use the AI: **a chart analysis costs 5 credits**, each extra timeframe chart added to it **2 more credits**, and **each chat question 1 credit**. The cost is shown in the app. Requests that fail are not charged.
-- **Plan allowance.** Your subscription's credits are renewed at the start of each billing period (each week on the weekly plan, each month on the monthly and yearly plans). Unused allowance doesn't roll over: it ends when the period or the plan ends. The allowance is used before your purchased credits.
-- **Credit packs** (25, 100 or 300 credits) are one-time purchases made through Apple or Google and processed by RevenueCat. They don't renew. **Purchased credits never expire** while your account exists. The 10 free starting credits are given once per account.
+- **Plan allowance.** Your subscription's credits are renewed at the start of each billing period (each week on the weekly plan, each month on the monthly, 6-month and yearly plans). Unused allowance doesn't roll over: it ends when the period or the plan ends. The allowance is used before your purchased credits.
+- **Credit packs** (25, 100 or 300 credits) are one-time purchases made through Apple or Google and processed by RevenueCat. They don't renew. **Purchased credits never expire** while your account exists.
 - Your balance is kept on our server under your PreChart account.
 - Credits have no cash value and can't be sold, transferred to another account or exchanged for money.
 - Credits are tied to your PreChart account, not to your store account, so “Restore purchases” doesn't bring them back. If you use the app anonymously and delete it or sign out without linking an account, your credits can be lost. Deleting your account deletes your remaining credits.
@@ -205,7 +205,7 @@ app.support = supportSections(app, {
     },
     {
       q: 'Credits and plans',
-      a: 'Everything runs on credits: a chart analysis costs 5 credits, each extra timeframe chart 2 more, and each chat question 1. Failed requests aren\'t charged. You start with 10 free credits, no signup. PreChart Pro includes 50 credits a week (weekly plan) or 200 credits a month (monthly and yearly plans); the allowance refills at the start of each billing period and unused allowance doesn\'t carry over. Only the yearly plan has a 3-day free trial, with 25 credits.',
+      a: 'Everything runs on credits: a chart analysis costs 5 credits, each extra timeframe chart 2 more, and each chat question 1. Failed requests aren\'t charged. The free plan includes no credits. PreChart Pro includes 50 credits a week (weekly plan) or 200 credits a month (monthly, 6-month and yearly plans); the allowance refills at the start of each billing period and unused allowance doesn\'t carry over. Only the 6-month and yearly plans have a 3-day free trial, with 25 credits.',
     },
     {
       q: 'Buying credits',

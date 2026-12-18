@@ -8,9 +8,9 @@ import { LogoMark } from "@/components/Logo";
 import { AiCoachPanel, SpeedPanel, SyncPanel } from "@/components/Panels";
 import { Postmark } from "@/components/Postmark";
 import { ServiceRows } from "@/components/ServiceRows";
-import { bookingProps, brands, contactHref, ctaLabel, principles, profiles, results, site, stats, steps } from "@/content/site";
+import { bookingProps, brands, contactHref, ctaLabel, profiles, site, stats, steps } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
-import { body, btnPrimary, chip, h1, h2, h2Margin, h3, headP, lede, linkUnderline, marginGrid, marginHead, section, wrap } from "@/lib/ui";
+import { body, btnPrimary, h1, h2, h2Margin, h3, headP, lede, linkUnderline, marginGrid, marginHead, section, wrap } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: site.title,
@@ -18,21 +18,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
   absoluteTitle: true,
 });
-
-const capabilities = [
-  "Web apps and SaaS",
-  "Internal tools",
-  "Backends and APIs",
-  "Mobile apps",
-  "AI agents and LLM features",
-  "RAG and chatbots",
-  "MCP servers",
-  "Integrations and automation",
-  "Architecture and migrations",
-  "Performance and SEO",
-  "Payments and subscriptions",
-  "Cloud and CI/CD",
-];
 
 const cases = [
   {
@@ -121,8 +106,8 @@ export default function Home() {
           <div className={marginHead}>
             <h2 className={h2Margin}>Real systems, running on real data.</h2>
             <p className={`${headP} mt-5`}>
-              An AI coach that answers from a user&apos;s own trades, systems that keep 15 brands in sync, stores that load in
-              half the time. I design and build each one myself, from the first question to the handover.
+              My own products (SetupBook, flawpin, Market Hours, PreChart, Passport AI and English Vocabulary) and three
+              years of software for retail brands.
             </p>
             <Link className={`${linkUnderline} mt-5 inline-block text-[0.95rem] font-medium`} href="/work">See all my work.</Link>
           </div>
@@ -179,56 +164,15 @@ export default function Home() {
               <p className="mb-5">
                 I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services,
                 integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
-                Today I also build and run my own products, including SetupBook, a live AI product.
-              </p>
-              <p className="mb-5">
-                I am not tied to one language or framework. I pick the tools that fit your job and your team, and I use AI every
-                day to build faster, while checking and testing everything myself before it reaches you.
+                Today I build and run my own products: SetupBook, flawpin and Market Hours are live on the web, and five mobile
+                apps are on their way to the App Store and Google Play.
               </p>
               <p className="mb-0">
                 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs.
               </p>
             </div>
-            <ul aria-label="What I build" className="mt-9 flex list-none flex-wrap gap-2 p-0">
-              {capabilities.map((t) => (
-                <li key={t} className={chip}>{t}</li>
-              ))}
-            </ul>
+            <Link className={`${linkUnderline} mt-5 inline-block text-[0.95rem] font-medium`} href="/about">More about me.</Link>
           </div>
-        </div>
-      </section>
-
-      {/* Principles */}
-      <section className={section}>
-        <div className={`${wrap} ${marginGrid}`}>
-          <div className={marginHead}>
-            <h2 className={h2Margin}>Advice, then the build.</h2>
-          </div>
-          <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
-            {principles.map((p) => (
-              <div key={p.title} className="border-t border-ink/15 pt-6">
-                <h3 className={`${h3} mb-3`}>{p.title}</h3>
-                <p className="m-0 text-[1rem] leading-[1.65] text-ink/75">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Results */}
-      <section id="results" className={section}>
-        <div className={wrap}>
-          <h2 className={`${h2} max-w-[18ch]`}>Numbers from the work.</h2>
-          {/* A ruled statement: figure, what it means, where it comes from. */}
-          <dl className="m-0 mt-10 border-t border-ink/15 md:mt-14">
-            {results.map((r) => (
-              <div key={r.value} className="grid gap-3 border-b border-ink/15 py-7 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.7fr)_minmax(0,0.8fr)] md:items-baseline md:gap-10 md:py-8">
-                <dt className="font-serif text-[clamp(1.75rem,2.6vw,2.2rem)] leading-[1.1] tracking-[-0.02em]">{r.value}</dt>
-                <dd className="m-0 max-w-[60ch] text-[1.02rem] leading-[1.6] text-ink/80">{r.text}</dd>
-                <dd className="m-0 inline-flex items-center gap-2 text-[0.875rem] text-ink/75 before:size-1.5 before:flex-none before:rounded-full before:bg-stamp before:content-[''] md:justify-self-end md:text-right">{r.who}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 

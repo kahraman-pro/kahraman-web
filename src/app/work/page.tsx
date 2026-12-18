@@ -9,7 +9,7 @@ import { crumbs, h1Page, lede, pageHero, wrap } from "@/lib/ui";
 export const metadata: Metadata = pageMetadata({
   title: "My Work: Software and AI Projects",
   description:
-    "Projects by Mustafa Kahraman: SetupBook with its AI coach, flawpin, software for 15 retail brands, Market Hours, PreChart, Passport AI and Vocabulary.",
+    "Projects by Mustafa Kahraman: SetupBook with its AI coach, flawpin, software for 15 retail brands, Market Hours, PreChart, Passport AI and English Vocabulary.",
   path: "/work",
 });
 
@@ -28,8 +28,7 @@ export default function WorkPage() {
           <div className={crumbs}><Link className="cursor-pointer" href="/">Home</Link><span aria-hidden="true" className="text-ink/30">/</span><span className="text-ink">My work</span></div>
           <h1 className={`${h1Page} max-w-[18ch]`}>Things I have built.</h1>
           <p className={`${lede} mt-6 max-w-[60ch]`}>
-            My own products, and years of software for retail and corporate brands. Every project here was designed, built and
-            tested by me.
+            My own products, which I design and build alone, and three years of software for retail and corporate brands.
           </p>
         </div>
       </section>

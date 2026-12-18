@@ -1,5 +1,4 @@
-import { principles, results, site, steps } from "@/content/site";
-import { posts, getPost } from "@/content/blog";
+import { site, steps } from "@/content/site";
 import { getService, services } from "@/content/services";
 import { getProject, projects } from "@/content/work";
 
@@ -26,12 +25,6 @@ ${services.map((s) => `- [${s.title.replace(/\.$/, "")}](${site.url}/services/${
 ## Selected work
 ${projects.map((p) => `- [${p.name}](${site.url}/work/${p.slug}): ${p.summary}`).join("\n")}
 
-## How I work
-${principles.map((p) => `- **${p.title}** ${p.text}`).join("\n")}
-
-## Numbers from the work
-${results.map((r) => `- **${r.value}** ${r.text} (${r.who})`).join("\n")}
-
 ## Process
 ${steps.map((s) => `1. **${s.title}** (${s.when}): ${s.text}`).join("\n")}
 
@@ -41,7 +34,7 @@ ${contact()}
 
 const about = () => `# About ${site.name}
 
-${site.role} in ${site.location}. I have built software professionally since 2021: stores, backend services, integrations and platform migrations for 15 retail and corporate brands (about 3M monthly visits), and my own products, including SetupBook, a live AI product.
+${site.role} in ${site.location}. I have built software professionally since 2021: stores, backend services, integrations and platform migrations for 15 retail and corporate brands (about 3M monthly visits). Today I build and run my own products: SetupBook (https://setupbook.io), flawpin (https://flawpin.com) and Market Hours (https://markethours.live) are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are on their way to the App Store and Google Play.
 
 I am not tied to one language or framework. I pick the tools that fit the job, use AI every day to build faster, and check and test everything myself.
 
@@ -70,18 +63,12 @@ const workIndex = () => `# Work
 ${projects.map((p) => `## [${p.name}](${site.url}/work/${p.slug})\n${p.kind}, ${p.year}. ${p.summary}`).join("\n\n")}
 `;
 
-const blogIndex = () => `# Blog
-
-${posts.map((p) => `## [${p.title.replace(/\.$/, "")}](${site.url}/blog/${p.slug})\n${p.date}. ${p.summary}`).join("\n\n")}
-`;
-
 export function markdownFor(path: string[] = []): string | undefined {
   const [a, b] = path;
   if (!a) return home();
   if (path.length === 1) {
     if (a === "about") return about();
     if (a === "contact") return contactPage();
-    if (a === "blog") return blogIndex();
     if (a === "services") return servicesIndex();
     if (a === "work") return workIndex();
   }
@@ -89,14 +76,6 @@ export function markdownFor(path: string[] = []): string | undefined {
     const s = getService(b);
     if (!s) return;
     return `# ${s.title}\n\n${s.intro}\n\n## ${s.painsTitle}\n${s.pains.map((p) => `- **${p.title}** ${p.text}`).join("\n")}\n\n## What I build\n${s.builds.map((p) => `- **${p.title}** ${p.text}`).join("\n")}\n\n## Contact\n${contact()}\n`;
-  }
-  if (path.length === 2 && a === "blog") {
-    const p = getPost(b);
-    if (!p) return;
-    const body = p.body
-      .map((x) => (x.type === "p" ? x.text : x.items.map((it) => `- [${it.title}](${site.url}${it.href}): ${it.text}`).join("\n")))
-      .join("\n\n");
-    return `# ${p.title}\n\n${p.date}\n\n${body}\n\n## Contact\n${contact()}\n`;
   }
   if (path.length === 2 && a === "work") {
     const p = getProject(b);

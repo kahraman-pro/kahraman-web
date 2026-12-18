@@ -18,16 +18,14 @@ export const services: Service[] = [
     title: "Custom software, designed and built end to end.",
     short: "Web apps, internal tools, backends, APIs and mobile apps. Whatever the job needs, built properly, tested and handed over with notes.",
     intro:
-      "I am a software engineer, not a one-framework developer. I have built stores with millions of monthly visits, backend services, platform migrations, mobile apps and an AI product of my own. I choose the stack that fits your job and your team, and I build it to last: clean architecture, tests, and code your next developer can read.",
+      "I am a software engineer, not a one-framework developer. I have built stores with millions of monthly visits, backend services, platform migrations, mobile apps and products of my own. I choose the stack that fits your job and your team, and I build it to last: clean architecture, tests, and code your next developer can read.",
     painsTitle: "When off-the-shelf stops fitting.",
     painsLede: "Most teams hit the same wall: the tools they bought cover most of the job, and people do the rest by hand.",
     pains: [
       { title: "Templates that almost fit", text: "A ready-made tool covers 80% of the job and the other 20% is done by hand, every day." },
       { title: "A product idea, no team", text: "You know what to build, but hiring a full team for the first version is too slow and too expensive." },
       { title: "Software nobody can change", text: "Every small change needs the one developer who built it, and they are gone." },
-      { title: "Slow pages, lost sales", text: "Visitors leave before the page loads, and search engines rank you lower for it." },
       { title: "Seats for every person", text: "Per-seat software costs more every year for a job a small tool you own could do." },
-      { title: "Built in a hurry", text: "Payments, sign-in and data handling that work most of the time, until they do not." },
     ],
     buildsLede: "Production software, built by one engineer who owns the whole result.",
     builds: [
@@ -55,8 +53,6 @@ export const services: Service[] = [
       { title: "Records nobody tags", text: "Orders, tickets or trades pile up without categories, so reports never tell the full story." },
       { title: "Reports written by hand", text: "Every Monday someone exports, pastes and writes the same summary." },
       { title: "AI tools that guess", text: "A generic chatbot answers from the internet, not from your business, and nobody trusts it." },
-      { title: "Fear of the wrong answer", text: "AI that can send, pay or delete without a person saying yes is a risk nobody wants." },
-      { title: "Prompts in a notebook", text: "Good prompts live in one person's head instead of inside a tool the whole team uses." },
     ],
     buildsLede: "Each one runs on your own data, with clear limits on what the AI can and cannot do.",
     builds: [
@@ -84,8 +80,6 @@ export const services: Service[] = [
       { title: "A big project, no first step", text: "The plan is too large to start, so nothing starts." },
       { title: "Hype instead of numbers", text: "No one has counted how much time a job really takes, so no one knows what AI would save." },
       { title: "Wrong job for AI", text: "Some work needs rules, not a language model. Using AI there adds cost and mistakes." },
-      { title: "Data in the wrong place", text: "AI cannot help if the data it needs is spread across files and inboxes." },
-      { title: "No one to build it", text: "A consultant leaves a slide deck and the team still has to find a developer." },
     ],
     buildsLede: "A short engagement that ends with a clear plan, and the option to have me build it.",
     builds: [
@@ -113,8 +107,6 @@ export const services: Service[] = [
       { title: "Syncs that break quietly", text: "A connection stops on Friday night and nobody notices until the numbers are wrong." },
       { title: "Reports from exports", text: "Marketing and management see last week's numbers because the data comes from a spreadsheet." },
       { title: "Plug-ins that half work", text: "A paid connector does half the job, and nobody can fix the other half." },
-      { title: "The CRM is always behind", text: "Leads and orders reach the CRM late or not at all." },
-      { title: "Every change needs a developer", text: "A new campaign message or a new report waits in the developer's queue." },
     ],
     buildsLede: "Integrations on the systems you already use, with problems flagged instead of hidden.",
     builds: [
@@ -140,8 +132,6 @@ export const services: Service[] = [
     pains: [
       { title: "A slow store", text: "Mobile visitors wait for images and scripts that load before the product." },
       { title: "A workflow that stopped", text: "A sync or automation fails at 3 am and someone fixes the data by hand in the morning." },
-      { title: "An old framework", text: "The site runs on a version nobody updates, and every change risks breaking it." },
-      { title: "No one knows how it works", text: "The developer left, the notes did not exist and the team is afraid to touch it." },
       { title: "An agent that gives wrong answers", text: "The AI answers with confidence, but the answers are wrong, and nobody can see why." },
       { title: "A prototype with no safety net", text: "A demo or AI-written code went live with no logs, no error handling and no tests, and now it behaves in strange ways." },
     ],

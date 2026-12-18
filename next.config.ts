@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       }),
       // Old SetupBook legal URLs (the repo was renamed) keep working.
       { source: "/:doc(privacy|terms|delete-account|support)/setupbook-flutter", destination: "/:doc/setupbook-reactnative", permanent: true },
+      // The blog was retired; its one post listed the services.
+      { source: "/blog/:path*", destination: "/services", permanent: true },
       // People look for the site's terms at /terms.
       { source: "/terms", destination: "/privacy", permanent: false },
     ];

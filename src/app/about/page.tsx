@@ -26,7 +26,11 @@ export default function AboutPage() {
           <p className="mb-4">
             I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services,
             integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
-            Today I also build and run my own products, including SetupBook, a live AI product.
+            Today I build and run my own products: <a className={linkUnderline} href="https://setupbook.io" target="_blank" rel="noopener noreferrer">SetupBook</a>,{" "}
+            <a className={linkUnderline} href="https://flawpin.com" target="_blank" rel="noopener noreferrer">flawpin</a> and{" "}
+            <a className={linkUnderline} href="https://markethours.live" target="_blank" rel="noopener noreferrer">Market Hours</a> are live on the web,
+            and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are on their way to the
+            App Store and Google Play.
           </p>
           <p className="mb-4">
             I am not tied to one language or framework. I pick the tools that fit your job and your team, and I use AI every
@@ -34,7 +38,7 @@ export default function AboutPage() {
           </p>
           <p className="mb-4">
             I work mostly with small and medium teams. My main industries are retail and e-commerce (15 brands) and trading and
-            finance (my own AI product). I also work with teams in marketing, sales, support and operations.
+            finance (my own products). I also work with teams in marketing, sales, support and operations.
           </p>
           <p className="mb-4">
             Tools I use: Python, FastAPI, Node.js, TypeScript, C#, REST APIs, webhooks, Claude, Claude Code, OpenAI, Gemini,

@@ -10,16 +10,13 @@
 - [Rescue and modernisation](https://kahraman.pro/services/fixes): stopped workflows, agents with wrong answers, slow pages, prototypes with no logs and old code.
 
 ## Work
-- [SetupBook](https://kahraman.pro/work/setupbook): live trading journal with an AI coach (Gemini API), 16 broker integrations, payments and 9 languages. Built solo.
+- [SetupBook](https://kahraman.pro/work/setupbook): live trading journal with an AI coach (Gemini API), 16 broker integrations, payments and 9 languages. Built solo; iOS and Android apps in store review.
 - [flawpin](https://kahraman.pro/work/flawpin): live bug reporting tool: a widget with screenshots, console and network logs and session replay, auto-capture for errors nobody reports, a Chrome extension for the team and an MCP server for AI coding agents. Built solo.
 - [Software for retail brands](https://kahraman.pro/work/retail-ecommerce): stores, backend services, 15+ API integrations and migration of 8 sites to microservices for 15 brands, about 3M monthly visits.
-- [Market Hours](https://kahraman.pro/work/market-hours): live world map of open stock exchanges and forex sessions, with alarms.
-- [PreChart](https://kahraman.pro/work/prechart): AI chart analysis drawn on top of your own chart screenshot, with the price axis calibrated on the phone.
-- [Passport AI](https://kahraman.pro/work/passport-ai): ID and passport photo app with on-device face checks and AI retouching.
-- [Vocabulary](https://kahraman.pro/work/english-vocabulary): spaced-repetition English vocabulary app in 24 languages.
-
-## Blog
-- [What I can do for your team](https://kahraman.pro/blog/what-i-can-do-for-your-team): what I take on and how to reach me.
+- [Market Hours](https://kahraman.pro/work/market-hours): live world map of open stock exchanges and forex sessions, live at https://markethours.live; mobile app with alarms in store review.
+- [PreChart](https://kahraman.pro/work/prechart): AI chart analysis drawn on top of your own chart screenshot, with the price axis calibrated on the phone. In store review.
+- [Passport AI](https://kahraman.pro/work/passport-ai): ID and passport photo app with on-device face checks and AI retouching, for 250 countries. In store review.
+- [English Vocabulary](https://kahraman.pro/work/english-vocabulary): the 8,130 most common English words with audio, 17 games and spaced repetition, in 24 languages. In store review.
 
 ## Profiles
 - [Upwork](https://www.upwork.com/freelancers/~014a9ab0f0d2aab6f3)

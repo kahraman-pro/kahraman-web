@@ -22,7 +22,6 @@ export function Footer() {
           ))}
           <Link className={link} href="/services">Services</Link>
           <Link className={link} href="/work">My work</Link>
-          <Link className={link} href="/blog">Blog</Link>
           <Link className={link} href="/about">About</Link>
           <Link className={link} href="/contact">Contact</Link>
           <Link className={link} href="/privacy">Privacy</Link>

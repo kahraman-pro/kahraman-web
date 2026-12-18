@@ -38,14 +38,14 @@ export const projects: Project[] = [
     approach:
       "Next.js and TypeScript on Firebase and Google Cloud. Every number comes from one module of pure functions, tested against a table worked out by hand: P&L, R, win rate, profit factor, expectancy and drawdown. Setup AI, built with the Gemini API, answers from the user's own trade data and runs small helpers: tag suggestions, a daily review, a session plan and a weekly review. The user confirms every suggestion. Trades sync read-only from 16 platforms, including MetaTrader, cTrader, Interactive Brokers and crypto exchanges, and subscriptions run on Paddle.",
     outcome:
-      "SetupBook is live at setupbook.io in 9 languages: a dashboard, trades table and P&L calendar, analytics by symbol, strategy and session, a journal, a playbook, backtesting, trade replay and the AI coach. I built it alone, as founder and full stack developer.",
+      "SetupBook is live at setupbook.io in 9 languages: a dashboard, trades table and P&L calendar, analytics by symbol, strategy and session, a journal, a playbook, backtesting, trade replay and the AI coach. The iOS and Android apps are in App Store review and Google Play testing. I built it alone, as founder and full stack developer.",
     markers: ["AI COACH ON YOUR OWN DATA", "16 BROKER PLATFORMS", "9 LANGUAGES"],
     facts: [
       { label: "Year", value: "2026" },
-      { label: "Platform", value: "Web; mobile apps coming" },
-      { label: "Built with", value: "Next.js, TypeScript, Gemini API, Google Cloud, Paddle" },
+      { label: "Platforms", value: "Web, iOS and Android" },
+      { label: "Built with", value: "Next.js, React Native, TypeScript, Gemini API, Google Cloud, Paddle" },
       { label: "My role", value: "Founder, design, development" },
-      { label: "Status", value: "Live" },
+      { label: "Status", value: "Web live, mobile in store review" },
     ],
     link: { href: "https://setupbook.io", label: "setupbook.io" },
     gallery: g("setupbook", [
@@ -123,7 +123,7 @@ export const projects: Project[] = [
   },
   {
     slug: "market-hours",
-    metaDescription: "Market Hours: a live world map of open stock exchanges and forex sessions, with holidays and alarms. Web app live, mobile apps coming.",
+    metaDescription: "Market Hours: a live world map of open stock exchanges and forex sessions, with holidays and alarms. Live at markethours.live, mobile app in store review.",
     name: "Market Hours",
     kind: "Web and mobile, fintech",
     year: "2026",
@@ -136,14 +136,14 @@ export const projects: Project[] = [
     approach:
       "The same market rules built twice: a Next.js dashboard with a live day/night map, and a Flutter app whose alarms keep working in the background. Hours are stored in each exchange's own time zone, so daylight saving is automatic, and holiday and half-day calendars come from a generated data set.",
     outcome:
-      "The web dashboard is live at markethours.live and covers nine exchanges, from NYSE and LSE to TSE, HKEX and BIST, plus the four forex sessions. The mobile app with market and news alarms is being prepared for iOS and Android.",
+      "The web dashboard is live at markethours.live in 25 languages and covers nine exchanges, from NYSE and LSE to TSE, HKEX and BIST, plus the four forex sessions. The mobile app, Market Hours: Forex & Stocks, adds market and news alarms and is in App Store and Google Play review.",
     markers: ["DST-AWARE MARKET ENGINE", "MARKET AND NEWS ALARMS", "LIVE DAY/NIGHT MAP"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "Web, iOS and Android" },
       { label: "Built with", value: "Next.js, Flutter, RevenueCat" },
       { label: "My role", value: "Design, development, data" },
-      { label: "Status", value: "Web live, mobile in preparation" },
+      { label: "Status", value: "Web live, mobile in store review" },
     ],
     link: { href: "https://markethours.live", label: "markethours.live" },
     gallery: g("market-hours", [
@@ -168,14 +168,14 @@ export const projects: Project[] = [
     approach:
       "The face check runs on the phone with Apple Vision and Google ML Kit, plus light and sharpness checks. Nothing is uploaded until the user asks. Then a Cloud Function charges the credits, asks a Gemini image model to apply the chosen style and crops the result. Credits sit in a server-side ledger and come back if generation fails.",
     outcome:
-      "The whole path is built: 250 countries and territories, 10 outfits, 10 retouching options and exports as JPEG, PNG or a print-ready A4 PDF, in English and Turkish. Backend launch and store submission come next.",
+      "The whole path is built: 250 countries and territories, 10 outfits, 10 retouching options and exports as JPEG, PNG or a print-ready A4 PDF, in English and Turkish. The app is in App Store and Google Play review as Passport AI: ID & Visa Photo.",
     markers: ["FACE CHECK ON THE PHONE", "SERVER-SIDE CREDIT LEDGER", "GEMINI IMAGE MODEL"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "iOS and Android" },
       { label: "Built with", value: "Flutter, Firebase, Gemini, RevenueCat" },
       { label: "My role", value: "Design, development" },
-      { label: "Status", value: "Built, store submission next" },
+      { label: "Status", value: "In store review" },
     ],
     gallery: g("passport-ai", [
       "The welcome screen: a selfie and its finished passport photo",
@@ -203,14 +203,14 @@ export const projects: Project[] = [
     approach:
       "The numbers never come from the model. On the phone, ML Kit reads the symbol, timeframe and price axis, pure Dart code fits the price scale to the axis labels, and the trader confirms the reading or calibrates it by tapping two prices. The Gemini model only returns positions on the image as 0 to 1 coordinates, which the app turns into prices with that scale. A Cloud Function checks the user, plan, daily limit and App Check, and the answer passes a schema and a validator that rejects contradictory levels and trade instructions. The image is sent only after explicit consent and is not stored.",
     outcome:
-      "The whole flow is built: add a chart from the gallery, camera, clipboard or the share sheet, crop and hide private details, confirm the reading, then see toggleable layers of levels, zones, patterns and structure with at least two conditional scenarios, and ask follow-ups in chat where tapping a level highlights it on the chart. Free to try with one analysis, Pro raises it to 10 analyses and 50 chat messages a day. Store submission comes next.",
+      "The whole flow is built: add a chart from the gallery, camera, clipboard or the share sheet, crop and hide private details, confirm the reading, then see toggleable layers of levels, zones, patterns and structure with at least two conditional scenarios, and ask follow-ups in chat where tapping a level highlights it on the chart. It runs in 20 languages on credits or a Pro plan, and is in App Store and Google Play review as PreChart: Chart Analysis AI.",
     markers: ["PRICES FROM THE AXIS, NOT THE MODEL", "ANALYSIS DRAWN ON YOUR CHART", "SCENARIOS, NOT TRADE CALLS"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "iOS and Android" },
       { label: "Built with", value: "Flutter, Firebase, Gemini, ML Kit, RevenueCat" },
       { label: "My role", value: "Design, development" },
-      { label: "Status", value: "Built, store submission next" },
+      { label: "Status", value: "In store review" },
     ],
     gallery: g("prechart", [
       "Crop and check: trim the screenshot to the chart and hide private details",
@@ -221,12 +221,12 @@ export const projects: Project[] = [
   },
   {
     slug: "english-vocabulary",
-    metaDescription: "Vocabulary: a swipe-card app for the most common English words, with audio, 17 word games and spaced repetition in 24 languages.",
-    name: "Vocabulary",
+    metaDescription: "English Vocabulary: a swipe-card app for the 8,130 most common English words, with audio, 17 word games and spaced repetition in 24 languages.",
+    name: "English Vocabulary",
     kind: "Mobile app, language learning",
     year: "2026",
     summary:
-      "A swipe-card app for the most common English words, with audio on every card, 17 word games and spaced-repetition review, in 24 languages.",
+      "A swipe-card app for the 8,130 most common English words, A1 to C2, with audio on every card, 17 word games and spaced-repetition review, in 24 languages.",
     cover: "/work/vocabulary/cover.png",
     coverAlt: "Vocabulary app cover: a yellow card titled English Vocabulary with a cat mascot",
     challenge:
@@ -234,14 +234,14 @@ export const projects: Project[] = [
     approach:
       "One Flutter codebase for iOS and Android. Words are swiped as cards, every word and example has audio, and a review schedule brings words back after 1, 2, 4, 7, 15 and 30 days. Firebase handles sign-in and sync, and the learning rules are plain, tested code.",
     outcome:
-      "A level test, 17 word games, 44 topic decks, streaks and statistics, with every word translated into 24 languages and a word-of-the-day widget.",
+      "A level test, 17 word games, 44 topic decks, streaks and statistics, with every word translated into 24 languages and a word-of-the-day widget. The app is in App Store and Google Play review as English Vocabulary: 8000 Words.",
     markers: ["SPACED REPETITION", "17 WORD GAMES", "24 LANGUAGES"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "iOS and Android" },
       { label: "Built with", value: "Flutter, Firebase, RevenueCat" },
       { label: "My role", value: "Design, development" },
-      { label: "Status", value: "Store release in preparation" },
+      { label: "Status", value: "In store review" },
     ],
     gallery: g("vocabulary", [
       "A swipe card for a word with audio",

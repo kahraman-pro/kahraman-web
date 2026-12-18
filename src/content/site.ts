@@ -40,8 +40,6 @@ export const ctaLabel = () =>
 export const nav = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "My work" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#results", label: "Results" },
   { href: "/#process", label: "Process" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -65,43 +63,6 @@ export const brands = [
   "Sporthink",
   "Machka",
   "Twist",
-];
-
-export const principles = [
-  {
-    title: "Business first, code second",
-    text: "I ask how your business works before I write a line. The right tool and the right stack follow from the job, not the other way round.",
-  },
-  {
-    title: "Honest about AI",
-    text: "If something is not worth building, or AI is the wrong tool for it, I tell you. Even when it means less work for me.",
-  },
-  {
-    title: "A person checks the AI",
-    text: "AI suggests, sorts and drafts. Where a mistake would cost money, a person on your team confirms before it counts.",
-  },
-  {
-    title: "Tested, then handed over",
-    text: "I read and test everything before you see it. Short notes come with the code, so your team can continue after me.",
-  },
-];
-
-export const results = [
-  {
-    value: "3.8 s → 0.5 s",
-    text: "Largest Contentful Paint across the brand stores I worked on, after rendering and Core Web Vitals work. Mobile Lighthouse went from 52 to 95.",
-    who: "Retail brand stores, Istanbul",
-  },
-  {
-    value: "8 sites",
-    text: "Legacy brand websites moved to a microservice-based architecture, with a new component-based frontend.",
-    who: "Retail and corporate brands",
-  },
-  {
-    value: "1 person",
-    text: "SetupBook, from idea to live product: AI coach, 16 platform integrations, payments and 9 languages, designed and built alone.",
-    who: "SetupBook, live at setupbook.io",
-  },
 ];
 
 export const steps = [

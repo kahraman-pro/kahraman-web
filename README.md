@@ -27,7 +27,7 @@ I find where software and AI save a team the most time, then design and build it
 
 ## Who I am
 
-I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I also build and run my own products, including **[SetupBook](https://setupbook.io)**, a live AI product.
+I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I build and run my own products: **[SetupBook](https://setupbook.io)**, **[flawpin](https://flawpin.com)** and **[Market Hours](https://markethours.live)** are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are on their way to the App Store and Google Play.
 
 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs. I pick the tools that fit your job, and I test everything before it reaches you.
 
@@ -47,13 +47,13 @@ I work alone, so you talk to me directly and I do the work myself. No account ma
 
 | Project | |
 | --- | --- |
-| [**SetupBook**](https://kahraman.pro/work/setupbook) | A live trading journal with an AI coach built on the Gemini API, 16 broker integrations, payments and 9 languages. Designed and built solo. [setupbook.io](https://setupbook.io) |
+| [**SetupBook**](https://kahraman.pro/work/setupbook) | A live trading journal with an AI coach built on the Gemini API, 16 broker integrations, payments and 9 languages. Designed and built solo; iOS and Android apps in store review. [setupbook.io](https://setupbook.io) |
 | [**flawpin**](https://kahraman.pro/work/flawpin) | A live bug reporting tool: a widget that captures screenshots, console and network logs and session replay, auto-capture for errors nobody reports, a Chrome extension for the team and an MCP server for AI coding agents. Built solo. [flawpin.com](https://flawpin.com) |
 | [**Software for retail brands**](https://kahraman.pro/work/retail-ecommerce) | Stores, backend services, 15+ integrations and a move of 8 sites to microservices. LCP from 3.8 s to 1.5 s, mobile Lighthouse from 52 to 86. |
-| [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. [markethours.live](https://markethours.live) |
-| [**Passport AI**](https://kahraman.pro/work/passport-ai) | An ID and passport photo app with on-device face checks and AI retouching, for 250 countries. |
-| [**PreChart**](https://kahraman.pro/work/prechart) | A chart-analysis app that draws support, resistance, zones and scenarios on top of your own chart screenshot, with the price axis calibrated on the phone. |
-| [**Vocabulary**](https://kahraman.pro/work/english-vocabulary) | A swipe-card app for English words with audio, 17 games and spaced repetition in 24 languages. |
+| [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. Web live at [markethours.live](https://markethours.live), mobile app in store review. |
+| [**Passport AI**](https://kahraman.pro/work/passport-ai) | An ID and passport photo app with on-device face checks and AI retouching, for 250 countries. In store review. |
+| [**PreChart**](https://kahraman.pro/work/prechart) | A chart-analysis app that draws support, resistance, zones and scenarios on top of your own chart screenshot, with the price axis calibrated on the phone. In store review. |
+| [**English Vocabulary**](https://kahraman.pro/work/english-vocabulary) | A swipe-card app for the 8,130 most common English words with audio, 17 games and spaced repetition in 24 languages. In store review. |
 
 ---
 

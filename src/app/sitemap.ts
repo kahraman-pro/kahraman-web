@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { APP_LEGAL_DOCS, APPS, type LegalDoc } from "@/content/app-legal";
 import { services } from "@/content/services";
-import { projects } from "@/content/work";
+import { projectImages, projects } from "@/content/work";
 import { absoluteUrl } from "@/lib/seo";
 
 type Entry = MetadataRoute.Sitemap[number];
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/work", 0.8, "monthly"),
     ...projects.map((p) =>
       page(`/work/${p.slug}`, 0.7, "monthly", {
-        images: [p.cover, ...p.gallery.map((g) => g.src)].filter((src): src is string => Boolean(src)).map(absoluteUrl),
+        images: projectImages(p).map((img) => absoluteUrl(img.src)),
       }),
     ),
     page("/about", 0.6, "monthly"),

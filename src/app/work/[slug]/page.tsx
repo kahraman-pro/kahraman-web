@@ -7,8 +7,8 @@ import { StoreButtons } from "@/components/StoreButtons";
 import { APP_LEGAL_DOCS, findAppByProject, type LegalDoc } from "@/content/app-legal";
 import { site } from "@/content/site";
 import { STORE_LINKS } from "@/content/stores";
-import { getProject, projects } from "@/content/work";
-import { jsonLd, pageMetadata } from "@/lib/seo";
+import { getProject, projectImages, projects } from "@/content/work";
+import { jsonLd, markdownPath, pageMetadata } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight } from "@/components/Icon";
 import { body, btnPrimary, crumbs, h1Page, h2Small, lede, pageHero, section, wrap } from "@/lib/ui";
 
@@ -21,12 +21,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = getProject((await params).slug);
   if (!p) return {};
+  const share = p.ogImage ?? p.cover;
+  const path = `/work/${p.slug}`;
   return pageMetadata({
     title: `${p.name}: ${p.kind}`,
     description: p.metaDescription,
-    path: `/work/${p.slug}`,
+    path,
     type: "article",
-    image: p.cover ? { url: p.cover, width: 1920, height: 1200, alt: p.coverAlt ?? p.name } : undefined,
+    markdown: markdownPath(path),
+    image: share ? { url: share.src, width: share.width, height: share.height, alt: share.alt } : undefined,
   });
 }
 
@@ -37,26 +40,61 @@ export default async function ProjectPage({ params }: Params) {
   const next = projects[(i + 1) % projects.length];
   const stores = STORE_LINKS[p.slug];
   const legalApp = findAppByProject(p.slug);
-  const projectLd = {
-    "@context": "https://schema.org",
+  const url = `${site.url}/work/${p.slug}`;
+  const images = projectImages(p).map((img) => ({
+    "@type": "ImageObject",
+    contentUrl: `${site.url}${img.src}`,
+    url: `${site.url}${img.src}`,
+    width: img.width,
+    height: img.height,
+    caption: img.alt,
+    creator: { "@id": `${site.url}/#person` },
+    creditText: site.name,
+    copyrightNotice: `© ${site.name}`,
+  }));
+  // The product itself, credited to the person and to kahraman.pro.
+  const appLd = p.app
+    ? {
+        "@type": "SoftwareApplication",
+        "@id": `${url}#app`,
+        name: p.name,
+        description: p.summary,
+        applicationCategory: p.app.category,
+        operatingSystem: p.app.os.join(", "),
+        ...(p.link ? { url: p.link.href, sameAs: [p.link.href, url] } : { url }),
+        image: images,
+        author: { "@id": `${site.url}/#person` },
+        creator: { "@id": `${site.url}/#person` },
+        publisher: { "@id": `${site.url}/#organization` },
+      }
+    : undefined;
+  const caseLd = {
     "@type": "CreativeWork",
-    name: p.name,
+    "@id": `${url}#case-study`,
+    name: `${p.name}, ${p.kind}`,
     headline: `${p.name}, ${p.kind}`,
-    description: p.summary,
-    url: `${site.url}/work/${p.slug}`,
-    ...(p.cover ? { image: `${site.url}${p.cover}` } : {}),
-    creator: { "@type": "Person", name: site.name, url: site.url },
-    ...(p.link ? { sameAs: p.link.href } : {}),
+    description: p.metaDescription,
+    url,
+    inLanguage: "en",
+    ...(images.length ? { image: images } : {}),
+    author: { "@id": `${site.url}/#person` },
+    publisher: { "@id": `${site.url}/#organization` },
+    ...(appLd ? { about: { "@id": `${url}#app` } } : {}),
+  };
+  const faqLd = {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: p.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
   const breadcrumbLd = {
-    "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: site.url },
       { "@type": "ListItem", position: 2, name: "My work", item: `${site.url}/work` },
-      { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}/work/${p.slug}` },
+      { "@type": "ListItem", position: 3, name: p.name, item: url },
     ],
   };
+  const graph = { "@context": "https://schema.org", "@graph": [caseLd, ...(appLd ? [appLd] : []), faqLd, breadcrumbLd] };
   const story = [
     { title: "The problem.", text: p.challenge },
     { title: "What I built.", text: p.approach },
@@ -72,6 +110,16 @@ export default async function ProjectPage({ params }: Params) {
           </div>
           <h1 className={h1Page}>{p.name}</h1>
           <p className={`${lede} mt-6 max-w-[62ch]`}>{p.summary}</p>
+          {p.credit && (
+            <p className="mt-4 max-w-[62ch] text-[0.95rem] text-ink/75">
+              {p.credit.split("kahraman.pro").map((part, k, arr) => (
+                <span key={k}>
+                  {part}
+                  {k < arr.length - 1 && <Link className="font-medium text-ink underline decoration-ink/30 underline-offset-[0.22em] hover:decoration-ink" href="/">kahraman.pro</Link>}
+                </span>
+              ))}
+            </p>
+          )}
           <ul className="mt-6 flex flex-wrap gap-2">
             {p.markers.map((m) => (
               <li key={m} className="rounded-md border border-ink/20 px-2.5 py-1 text-[0.75rem] font-medium tracking-[0.03em] text-ink">{m}</li>
@@ -98,7 +146,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {p.cover && (
         <div className={wrap}>
-          <ProjectMedia cover={{ src: p.cover, alt: p.coverAlt ?? p.name, width: 1920, height: 1200 }} images={p.gallery} showGallery={false} />
+          <ProjectMedia cover={p.cover} groups={p.gallery} showGallery={false} />
         </div>
       )}
 
@@ -120,12 +168,23 @@ export default async function ProjectPage({ params }: Params) {
               <h2 className={h2Small}>Screens.</h2>
               <span className="text-[0.875rem] text-ink/75">Tap any screen to open it full size.</span>
             </div>
-            <ProjectMedia
-              cover={p.cover ? { src: p.cover, alt: p.coverAlt ?? p.name, width: 1920, height: 1200 } : undefined}
-              images={p.gallery}
-              showGallery
-              hideCover
-            />
+            <ProjectMedia cover={p.cover} groups={p.gallery} showGallery hideCover />
+          </div>
+        </section>
+      )}
+
+      {p.faq.length > 0 && (
+        <section aria-labelledby="faq" className="pb-16 md:pb-24">
+          <div className={wrap}>
+            <h2 id="faq" className={h2Small}>Questions.</h2>
+            <dl className="mt-6 border-t border-ink/15">
+              {p.faq.map((f) => (
+                <div key={f.q} className="grid gap-2 border-b border-ink/15 py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] md:gap-12 lg:gap-20">
+                  <dt className="font-serif text-[1.15rem] leading-[1.35]">{f.q}</dt>
+                  <dd className={`${body} m-0 max-w-[68ch]`}>{f.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       )}
@@ -165,7 +224,7 @@ export default async function ProjectPage({ params }: Params) {
       </div>
 
       <Contact title="Want something like this for your team?" subject={`About ${p.name}`} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd([projectLd, breadcrumbLd])} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(graph)} />
     </>
   );
 }

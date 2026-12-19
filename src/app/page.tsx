@@ -5,46 +5,21 @@ import { Contact } from "@/components/Contact";
 import { CopyEmail } from "@/components/CopyEmail";
 import { ArrowRight } from "@/components/Icon";
 import { LogoMark } from "@/components/Logo";
-import { AiCoachPanel, SpeedPanel, SyncPanel } from "@/components/Panels";
 import { Postmark } from "@/components/Postmark";
 import { ServiceRows } from "@/components/ServiceRows";
-import { bookingProps, brands, contactHref, ctaLabel, profiles, site, stats, steps } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
-import { body, btnPrimary, h1, h2, h2Margin, h3, headP, lede, linkUnderline, marginGrid, marginHead, section, wrap } from "@/lib/ui";
+import { WorkCard } from "@/components/WorkCard";
+import { bookingProps, brands, contactHref, ctaLabel, profiles, site, stats } from "@/content/site";
+import { products } from "@/content/work";
+import { markdownPath, pageMetadata } from "@/lib/seo";
+import { body, btnPrimary, h1, h2, h2Margin, headP, lede, linkUnderline, marginGrid, marginHead, section, wrap } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: site.title,
   description: site.description,
   path: "/",
   absoluteTitle: true,
+  markdown: markdownPath("/"),
 });
-
-const cases = [
-  {
-    href: "/work/setupbook",
-    panel: <AiCoachPanel />,
-    who: "SetupBook",
-    tag: "AI product",
-    title: "An AI coach that answers from your own data.",
-    text: "Setup AI answers questions from the user's trades, suggests tags and writes a weekly review. The user confirms every suggestion.",
-  },
-  {
-    href: "/work/retail-ecommerce",
-    panel: <SyncPanel />,
-    who: "Retail brands",
-    tag: "Integrations",
-    title: "Systems that talk to each other.",
-    text: "15+ third-party systems connected for retail brands, so marketing teams follow sales and campaigns in real time and run campaigns without a developer.",
-  },
-  {
-    href: "/work/retail-ecommerce",
-    panel: <SpeedPanel />,
-    who: "Retail brands",
-    tag: "Performance",
-    title: "Pages that load in half the time.",
-    text: "Rendering and Core Web Vitals work across the brand stores I worked on took LCP from 3.8 s to 1.5 s and mobile Lighthouse from 52 to 86.",
-  },
-];
 
 export default function Home() {
   return (
@@ -88,35 +63,37 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Products */}
+      <section id="work" className={section}>
+        <div className={wrap}>
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div className="max-w-[44ch]">
+              <h2 className={h2}>Products I build and run.</h2>
+              <p className={`${headP} mt-5`}>
+                I design, build and run these myself under kahraman.pro. Three are live on the web, and five mobile apps are in
+                App Store and Google Play review.
+              </p>
+            </div>
+            <Link className={`${linkUnderline} text-[0.95rem] font-medium`} href="/work">See all my work.</Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((p, i) => <WorkCard key={p.slug} p={p} priority={i < 3} compact />)}
+          </div>
+        </div>
+      </section>
+
       {/* Brands */}
-      <section aria-label="Brands" className="pb-6">
+      <section aria-labelledby="brands" className="pb-6">
         <div className={`${wrap} text-center`}>
-          <p className="text-[0.9rem] text-ink/75">15+ brands I have built software for</p>
+          <p id="brands" className="text-[0.9rem] text-ink/75">
+            Before my own products: software for 15+ retail brands.{" "}
+            <Link className={linkUnderline} href="/work/retail-ecommerce">Read about it.</Link>
+          </p>
           <ul className="mx-auto mt-5 flex max-w-[1000px] list-none flex-wrap justify-center gap-x-8 gap-y-3 p-0">
             {brands.map((b) => (
               <li key={b} className="whitespace-nowrap font-serif text-[1.15rem] text-ink/70 md:text-[1.3rem]">{b}</li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Work */}
-      <section id="work" className={section}>
-        <div className={`${wrap} ${marginGrid}`}>
-          <div className={marginHead}>
-            <h2 className={h2Margin}>Real systems, running on real data.</h2>
-            <p className={`${headP} mt-5`}>
-              My own products (SetupBook, flawpin, Market Hours, PreChart, Passport AI and English Vocabulary) and three
-              years of software for retail brands.
-            </p>
-            <Link className={`${linkUnderline} mt-5 inline-block text-[0.95rem] font-medium`} href="/work">See all my work.</Link>
-          </div>
-          <div>
-            <div className="border-t border-ink/15">
-              {cases.map((c) => <CaseRow key={c.title} c={c} />)}
-            </div>
-            <p className="mt-5 text-[0.875rem] text-ink/75">Panels are illustrations. Figures in them come from the projects.</p>
-          </div>
         </div>
       </section>
 
@@ -164,8 +141,8 @@ export default function Home() {
               <p className="mb-5">
                 I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services,
                 integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
-                Today I build and run my own products: SetupBook, flawpin and Market Hours are live on the web, and five mobile
-                apps are on their way to the App Store and Google Play.
+                Today I build and run my own products under kahraman.pro: SetupBook, flawpin and Market Hours are live on the
+                web, and five mobile apps are in App Store and Google Play review.
               </p>
               <p className="mb-0">
                 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs.
@@ -176,49 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Process */}
-      <section id="process" className={section}>
-        <div className={wrap}>
-          <h2 className={`${h2} max-w-[18ch]`}>From first message to handover.</h2>
-          <ol className="m-0 mt-10 grid list-none gap-x-10 p-0 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
-            {steps.map((s, i) => (
-              <li key={s.when} className="flex flex-col border-t border-ink/15 pb-8 pt-6">
-                <span aria-hidden="true" className="font-serif text-[3.25rem] leading-none tracking-[-0.03em] text-ink/85">{i + 1}.</span>
-                <span className="sr-only">{s.when}: </span>
-                <h3 className={`${h3} mb-2.5 mt-6`}>{s.title}</h3>
-                <p className="m-0 text-[1rem] leading-[1.65] text-ink/75">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <Contact showProfiles />
     </>
-  );
-}
-
-function CaseRow({ c }: { c: (typeof cases)[number] }) {
-  return (
-    <Link
-      href={c.href}
-      className="group grid cursor-pointer gap-6 border-b border-ink/15 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-stamp sm:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] sm:items-center sm:gap-8 lg:gap-10"
-    >
-      <div className="transition-transform duration-500 ease-soft group-hover:-translate-y-0.5">{c.panel}</div>
-      <div>
-        <div className="flex items-start gap-4">
-          <h3 className="mb-3 flex-1 font-serif text-[clamp(1.4rem,2vw,1.7rem)] font-normal leading-[1.2] tracking-[-0.015em] text-balance">{c.title}</h3>
-          <span aria-hidden="true" className="flex size-9 flex-none items-center justify-center rounded-full border border-ink/20 text-ink/70 transition-colors duration-300 ease-soft group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
-            <ArrowRight className="size-4 transition-transform duration-300 ease-soft group-hover:translate-x-0.5" />
-          </span>
-        </div>
-        <p className="m-0 max-w-[48ch] text-[0.975rem] leading-[1.6] text-ink/75">{c.text}</p>
-        <p className="mb-0 mt-4 inline-flex items-center gap-2 text-[0.875rem] text-ink/75 before:size-1.5 before:flex-none before:rounded-full before:bg-stamp before:content-['']">
-          <span className="font-medium text-ink">{c.who}</span>
-          <span aria-hidden="true" className="text-ink/35">·</span>
-          {c.tag}
-        </p>
-      </div>
-    </Link>
   );
 }

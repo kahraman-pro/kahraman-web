@@ -9,15 +9,22 @@ import { crumbs, h1Page, lede, pageHero, wrap } from "@/lib/ui";
 export const metadata: Metadata = pageMetadata({
   title: "My Work: Software and AI Projects",
   description:
-    "Projects by Mustafa Kahraman: SetupBook with its AI coach, flawpin, software for 15 retail brands, Market Hours, PreChart, Passport AI and English Vocabulary.",
+    "Products made by Mustafa Kahraman at kahraman.pro: SetupBook, flawpin, Market Hours, PreChart, Passport AI and English Vocabulary, plus software for 15 retail brands.",
   path: "/work",
+  markdown: "/work.md",
 });
 
 const listLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "My work",
-  itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: absoluteUrl(`/work/${p.slug}`) })),
+  itemListElement: projects.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.name,
+    url: absoluteUrl(`/work/${p.slug}`),
+    ...(p.cover ? { image: absoluteUrl(p.cover.src) } : {}),
+  })),
 };
 
 export default function WorkPage() {
@@ -28,7 +35,8 @@ export default function WorkPage() {
           <div className={crumbs}><Link className="cursor-pointer" href="/">Home</Link><span aria-hidden="true" className="text-ink/30">/</span><span className="text-ink">My work</span></div>
           <h1 className={`${h1Page} max-w-[18ch]`}>Things I have built.</h1>
           <p className={`${lede} mt-6 max-w-[60ch]`}>
-            My own products, which I design and build alone, and three years of software for retail and corporate brands.
+            My own products, which I design, build and run alone under kahraman.pro, and three years of software for retail and
+            corporate brands.
           </p>
         </div>
       </section>

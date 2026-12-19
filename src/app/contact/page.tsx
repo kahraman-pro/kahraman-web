@@ -8,6 +8,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: "Book a free 30 minute call or send a short message about your project. Replies within one working day.",
   path: "/contact",
+  markdown: "/contact.md",
 });
 
 export default function ContactPage() {

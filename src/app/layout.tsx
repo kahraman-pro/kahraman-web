@@ -74,6 +74,7 @@ const graph = {
       "@type": "Organization",
       "@id": `${site.url}/#organization`,
       name: site.name,
+      alternateName: "kahraman.pro",
       legalName: site.name,
       url: site.url,
       logo: { "@type": "ImageObject", url: `${site.url}/brand/mk-app-icon.png` },

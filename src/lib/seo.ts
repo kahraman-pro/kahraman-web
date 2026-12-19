@@ -9,20 +9,25 @@ type PageMeta = {
   absoluteTitle?: boolean;
   image?: { url: string; width: number; height: number; alt: string };
   type?: "website" | "article" | "profile";
+  /** Path of the page's Markdown twin, announced with <link rel="alternate" type="text/markdown">. */
+  markdown?: string;
 };
 
 export const absoluteUrl = (path: string) => `${site.url}${path === "/" ? "" : path}`;
+
+/** The Markdown twin of a page path: "/" is /index.md, "/work/flawpin" is /work/flawpin.md. */
+export const markdownPath = (path: string) => (path === "/" ? "/index.md" : `${path}.md`);
 
 // Every indexable page builds its metadata here, so canonical, Open Graph and Twitter tags agree.
 // Pages without their own image fall back to the generated /opengraph-image.
 const defaultImage = { url: "/opengraph-image", width: 1200, height: 630, alt: `${site.name}, software engineer and AI consultant` };
 
-export function pageMetadata({ title, description, path, absoluteTitle = false, image = defaultImage, type = "website" }: PageMeta): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle = false, image = defaultImage, type = "website", markdown }: PageMeta): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} | ${site.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(markdown ? { types: { "text/markdown": markdown } } : {}) },
     openGraph: {
       type,
       url: path,

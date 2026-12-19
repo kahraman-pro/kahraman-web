@@ -27,7 +27,7 @@ I find where software and AI save a team the most time, then design and build it
 
 ## Who I am
 
-I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I build and run my own products: **[SetupBook](https://setupbook.io)**, **[flawpin](https://flawpin.com)** and **[Market Hours](https://markethours.live)** are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are on their way to the App Store and Google Play.
+I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I build and run my own products under kahraman.pro: **[SetupBook](https://setupbook.io)**, **[flawpin](https://flawpin.com)** and **[Market Hours](https://markethours.live)** are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are in App Store and Google Play review.
 
 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs. I pick the tools that fit your job, and I test everything before it reaches you.
 
@@ -47,7 +47,7 @@ I work alone, so you talk to me directly and I do the work myself. No account ma
 
 | Project | |
 | --- | --- |
-| [**SetupBook**](https://kahraman.pro/work/setupbook) | A live trading journal with an AI coach built on the Gemini API, 16 broker integrations, payments and 9 languages. Designed and built solo; iOS and Android apps in store review. [setupbook.io](https://setupbook.io) |
+| [**SetupBook**](https://kahraman.pro/work/setupbook) | A trading journal for the web, iPhone and Android, made by kahraman.pro. It shows what each mistake costs, replays trades bar by bar and has an AI coach that reads only your own trades. Web live at [setupbook.io](https://setupbook.io), apps in store review. |
 | [**flawpin**](https://kahraman.pro/work/flawpin) | A live bug reporting tool: a widget that captures screenshots, console and network logs and session replay, auto-capture for errors nobody reports, a Chrome extension for the team and an MCP server for AI coding agents. Built solo. [flawpin.com](https://flawpin.com) |
 | [**Software for retail brands**](https://kahraman.pro/work/retail-ecommerce) | Stores, backend services, 15+ integrations and a move of 8 sites to microservices. LCP from 3.8 s to 1.5 s, mobile Lighthouse from 52 to 86. |
 | [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. Web live at [markethours.live](https://markethours.live), mobile app in store review. |
@@ -71,8 +71,9 @@ This is the source of [kahraman.pro](https://kahraman.pro). It is a small, fast,
 
 ### Highlights
 
-- **SEO from top to bottom:** unique titles and descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD (`Person`, `ProfessionalService`, `WebSite`, `Service`, `CreativeWork`, `ItemList`, `BreadcrumbList`), an image sitemap, `robots.txt`, a web manifest and [`llms.txt`](https://kahraman.pro/llms.txt) for AI assistants.
-- **Case studies** with a full-screen image viewer (keyboard and swipe), App Store and Google Play buttons and each app's legal documents.
+- **SEO from top to bottom:** unique titles and descriptions, canonical URLs, Open Graph and Twitter cards, JSON-LD (`Person`, `Organization`, `ProfessionalService`, `WebSite`, `Service`, `CreativeWork`, `SoftwareApplication`, `ImageObject`, `FAQPage`, `ItemList`, `BreadcrumbList`), an image sitemap, `robots.txt` and a web manifest.
+- **Readable by AI assistants:** [`llms.txt`](https://kahraman.pro/llms.txt), [`llms-full.txt`](https://kahraman.pro/llms-full.txt) and a Markdown copy of every main page at `<page>.md` (for example [`/work/setupbook.md`](https://kahraman.pro/work/setupbook.md)), all built from the same content as the pages.
+- **Case studies** with the current store listing images of each app (web, phone and large screen groups), descriptive alt text, a full-screen image viewer (keyboard and swipe), App Store and Google Play buttons, questions and answers, and each app's legal documents.
 - **App legal documents** (privacy, terms, account deletion, support) for every mobile app at `/<doc>/<repo>`, written once from shared, typed building blocks.
 - **Mobile first and accessible:** a skip link, visible focus states, real buttons and links, `aria` labels, and support for reduced motion.
 - **Content as data:** services, projects, store links and legal texts live in typed files under `src/content`, so updating the site means editing text, not components.
@@ -90,7 +91,7 @@ src/
 └── lib/                 # Shared Tailwind class sets (ui.ts) and SEO helpers (seo.ts)
 public/
 ├── brand/               # Logo files (PNG)
-└── work/                # Project screenshots
+└── work/                # Project images, copied from each app repo's store listing folder
 ```
 
 ### Run it locally

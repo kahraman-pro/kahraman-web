@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Custom software, AI agents, AI consulting, system integrations and software rescue for growing teams, from one engineer who advises and builds.",
   path: "/services",
+  markdown: "/services.md",
 });
 
 const listLd = {

@@ -19,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
-  return pageMetadata({ title: s.title.replace(/\.$/, ""), description: s.metaDescription, path: `/services/${s.slug}` });
+  return pageMetadata({ title: s.title.replace(/\.$/, ""), description: s.metaDescription, path: `/services/${s.slug}`, markdown: `/services/${s.slug}.md` });
 }
 
 // Pains read as a ruled list; what I build sits in blotting-blue wells.

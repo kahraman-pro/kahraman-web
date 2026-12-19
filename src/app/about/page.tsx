@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Contact } from "@/components/Contact";
-import { site } from "@/content/site";
-import { pageMetadata } from "@/lib/seo";
-import { body, crumbs, h1Page, lede, linkUnderline, narrow, pageHero, section } from "@/lib/ui";
+import { site, steps } from "@/content/site";
+import { markdownPath, pageMetadata } from "@/lib/seo";
+import { body, crumbs, h1Page, h2, h3, lede, linkUnderline, narrow, pageHero, section, wrap } from "@/lib/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Mustafa Kahraman is a software engineer and AI consultant in İzmir, Türkiye who designs and builds software, AI features and integrations himself, end to end.",
   path: "/about",
+  markdown: markdownPath("/about"),
 });
 
 export default function AboutPage() {
@@ -26,11 +27,10 @@ export default function AboutPage() {
           <p className="mb-4">
             I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services,
             integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
-            Today I build and run my own products: <a className={linkUnderline} href="https://setupbook.io" target="_blank" rel="noopener noreferrer">SetupBook</a>,{" "}
-            <a className={linkUnderline} href="https://flawpin.com" target="_blank" rel="noopener noreferrer">flawpin</a> and{" "}
-            <a className={linkUnderline} href="https://markethours.live" target="_blank" rel="noopener noreferrer">Market Hours</a> are live on the web,
-            and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are on their way to the
-            App Store and Google Play.
+            Today I build and run my own products under kahraman.pro: <Link className={linkUnderline} href="/work/setupbook">SetupBook</Link>,{" "}
+            <Link className={linkUnderline} href="/work/flawpin">flawpin</Link> and{" "}
+            <Link className={linkUnderline} href="/work/market-hours">Market Hours</Link> are live on the web, and five mobile apps
+            (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are in App Store and Google Play review.
           </p>
           <p className="mb-4">
             I am not tied to one language or framework. I pick the tools that fit your job and your team, and I use AI every
@@ -50,6 +50,21 @@ export default function AboutPage() {
           <p>
             See <Link className={linkUnderline} href="/services">what I build</Link> and <Link className={linkUnderline} href="/work">my work</Link>.
           </p>
+        </div>
+      </section>
+      <section id="process" className={section}>
+        <div className={wrap}>
+          <h2 className={`${h2} max-w-[18ch]`}>From first message to handover.</h2>
+          <ol className="m-0 mt-10 grid list-none gap-x-10 p-0 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.when} className="flex flex-col border-t border-ink/15 pb-8 pt-6">
+                <span aria-hidden="true" className="font-serif text-[3.25rem] leading-none tracking-[-0.03em] text-ink/85">{i + 1}.</span>
+                <span className="sr-only">{s.when}: </span>
+                <h3 className={`${h3} mb-2.5 mt-6`}>{s.title}</h3>
+                <p className="m-0 text-[1rem] leading-[1.65] text-ink/75">{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <Contact showProfiles />

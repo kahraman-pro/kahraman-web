@@ -33,12 +33,13 @@ Visitors come from search, LinkedIn, GitHub and Upwork, usually comparing severa
 
 - Name: Mustafa Kahraman. Logo: "MK" monogram where the M's right leg is the K's stem (`src/components/Logo.tsx`, `public/brand/`). The shape stays as it is; its colour may follow the palette (user, 2026-11-26).
 - Voice: plain, direct, first person, outcome first; no hype; stack names only as supporting detail.
-- Copy stays verbatim; layout, section order and grouping are free (user, 2026-11-26 redesign). Ask before rewording.
+- Copy stays verbatim; layout, section order and grouping are free (user, 2026-11-26 redesign). Ask before rewording. Exception (user, 2026-12-19): project copy was rewritten in plain B1 English, no AI slop; keep that level.
+- SetupBook and the other products are presented as made by kahraman.pro (user, 2026-12-19).
 - Visual direction (2026-11-26): "Antetli Mektup", the site as a letter from one person (letterhead, direct address, plain figures, a signed close), chosen by the user over five other directions. It must never read as an agency or corporate template. Origin in İzmir shows as one subtle detail, never a tourist motif. Visual tokens live in DESIGN.md.
 
 ## Evidence on Hand
 
-- Case studies with screenshots: SetupBook, flawpin, retail ecommerce work, Market Hours, PreChart, Passport AI, English Vocabulary (`src/content/work.ts`, `public/work/`).
+- Case studies with screenshots: SetupBook, flawpin, retail ecommerce work, Market Hours, PreChart, Passport AI, English Vocabulary (`src/content/work.ts`, `public/work/`). Project images come from the store listing folder of each app repo (2026-12-19); web screens for SetupBook come from setupbook-web `public/landing`.
 - Real numbers: 3M monthly visits, 50K+ products synced, 1M+ members, $20K+ daily sales, LCP 3.8 s to 1.5 s, 8 sites migrated.
 - Brand names worked for (New Balance, Vitra, Arçelik, İpekyol, ...). Portrait photo `public/brand/mustafa-kahraman.webp`.
 - No testimonials, no client logos files, no pricing: do not invent them.

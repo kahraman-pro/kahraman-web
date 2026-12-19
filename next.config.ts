@@ -39,6 +39,10 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", has: accept, destination: "/md" },
         ...["about", "contact", "services", "work", "services/:slug", "work/:slug"].map((p) => ({ source: `/${p}`, has: accept, destination: `/md/${p}` })),
+        // Every page also has a plain .md URL: /index.md, /about.md, /work/setupbook.md and so on.
+        { source: "/index.md", destination: "/md" },
+        { source: "/:page(about|contact|services|work).md", destination: "/md/:page" },
+        { source: "/:section(services|work)/:slug.md", destination: "/md/:section/:slug" },
       ],
     };
   },
@@ -58,6 +62,7 @@ const nextConfig: NextConfig = {
             key: "Link",
             value: [
               '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"',
+              '</index.md>; rel="alternate"; type="text/markdown"',
               '</sitemap.xml>; rel="sitemap"',
               '</.well-known/mcp/server-card.json>; rel="mcp-server-card"',
             ].join(", "),

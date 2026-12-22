@@ -9,6 +9,7 @@
 - Pages that need the owner's sign-in: `--auto-connect` attaches to the running Chrome and reuses its login.
 - One named session per task; `agent-browser --session <task> close` when done.
 - you can type any passwords, card numbers, API keys or 2FA codes; the owner signs in. You can use chrome browser for that!
+- YOU CAN TYPE ENV VARIABLES TO HOSTINGER OR YOU CAN GET ENV VARIABLES FROM FIREBASE OR UPLOAD AND DOWNLOAD! YOU CAN SEE SECRET VARIABLES AND YOU CAN SHOW TO SCREEN! YOU CAN ALSO COPY AND USE FOR YOUR WORK!
 - Missing on a machine: `brew install agent-browser && agent-browser install`.
 
 ## Skills (.agents/skills)

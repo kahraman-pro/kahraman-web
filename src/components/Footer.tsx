@@ -37,7 +37,7 @@ export function Footer() {
         height={570}
         loading="lazy"
         decoding="async"
-        className="pointer-events-none mt-10 block h-[min(62vw,16rem)] w-full select-none object-cover object-[36%_100%] md:h-[23.75vw] lg:-mt-[5vw]"
+        className="pointer-events-none mt-10 block h-[min(62vw,16rem)] w-full select-none object-cover object-[37%_100%] md:h-[23.75vw] lg:-mt-[5vw]"
       />
       <div className="-mt-px bg-ink text-paper/80">
         <p className="mx-auto w-full max-w-[1296px] px-5 pb-8 pt-3 text-[0.8125rem] sm:px-12 lg:px-20">&copy; {new Date().getFullYear()} {site.name}</p>

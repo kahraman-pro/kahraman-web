@@ -27,7 +27,7 @@ I find where software and AI save a team the most time, then design and build it
 
 ## Who I am
 
-I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I build and run my own products under kahraman.pro: **[SetupBook](https://setupbook.io)**, **[flawpin](https://flawpin.com)** and **[Market Hours](https://markethours.live)** are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are in App Store and Google Play review.
+I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for **15 retail and corporate brands**, with about **3M monthly visits** in total, including New Balance, Vitra, Arçelik, İpekyol and Suwen. Today I build and run my own products under kahraman.pro: **[SetupBook](https://setupbook.io)**, **[flawpin](https://flawpin.com)** and **[Market Hours](https://markethours.live)** are live on the web, and SetupBook and Market Hours are also on Google Play. Their iPhone apps and three more mobile apps (PreChart, Passport AI and English Vocabulary) are in store review.
 
 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs. I pick the tools that fit your job, and I test everything before it reaches you.
 
@@ -47,10 +47,10 @@ I work alone, so you talk to me directly and I do the work myself. No account ma
 
 | Project | |
 | --- | --- |
-| [**SetupBook**](https://kahraman.pro/work/setupbook) | A trading journal for the web, iPhone and Android, made by kahraman.pro. It shows what each mistake costs, replays trades bar by bar and has an AI coach that reads only your own trades. Web live at [setupbook.io](https://setupbook.io), apps in store review. |
+| [**SetupBook**](https://kahraman.pro/work/setupbook) | A trading journal for the web, iPhone and Android, made by kahraman.pro. It shows what each mistake costs, replays trades bar by bar and has an AI coach that reads only your own trades. Live at [setupbook.io](https://setupbook.io) and on [Google Play](https://play.google.com/store/apps/details?id=pro.kahraman.setupbook), iPhone app in review. |
 | [**flawpin**](https://kahraman.pro/work/flawpin) | A live bug reporting tool: a widget that captures screenshots, console and network logs and session replay, auto-capture for errors nobody reports, a Chrome extension for the team and an MCP server for AI coding agents. Built solo. [flawpin.com](https://flawpin.com) |
 | [**Software for retail brands**](https://kahraman.pro/work/retail-ecommerce) | Stores, backend services, 15+ integrations and a move of 8 sites to microservices. LCP from 3.8 s to 1.5 s, mobile Lighthouse from 52 to 86. |
-| [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. Web live at [markethours.live](https://markethours.live), mobile app in store review. |
+| [**Market Hours**](https://kahraman.pro/work/market-hours) | A live world map of open stock exchanges and forex sessions, with holidays and alarms. Live at [markethours.live](https://markethours.live) and on [Google Play](https://play.google.com/store/apps/details?id=pro.kahraman.market_hours_forex_stocks), iPhone app in review. |
 | [**Passport AI**](https://kahraman.pro/work/passport-ai) | An ID and passport photo app with on-device face checks and AI retouching, for 250 countries. In store review. |
 | [**PreChart**](https://kahraman.pro/work/prechart) | A chart-analysis app that draws support, resistance, zones and scenarios on top of your own chart screenshot, with the price axis calibrated on the phone. In store review. |
 | [**English Vocabulary**](https://kahraman.pro/work/english-vocabulary) | A swipe-card app for the 8,130 most common English words with audio, 17 games and spaced repetition in 24 languages. In store review. |

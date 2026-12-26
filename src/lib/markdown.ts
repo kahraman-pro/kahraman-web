@@ -1,5 +1,6 @@
 import { brands, profiles, site, stats, steps } from "@/content/site";
 import { getService, services } from "@/content/services";
+import { STORE_LINKS } from "@/content/stores";
 import { getProject, products, projectImages, projects, type Project } from "@/content/work";
 
 // Markdown twins of the main pages. They are served at <page>.md (for example /work/setupbook.md),
@@ -50,7 +51,7 @@ const about = () => `# About ${site.name}
 
 ${site.role} in ${site.location}. Website: ${site.url}
 
-I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for 15 retail and corporate brands (about 3M monthly visits). Today I build and run my own products under kahraman.pro: SetupBook (https://setupbook.io), flawpin (https://flawpin.com) and Market Hours (https://markethours.live) are live on the web, and five mobile apps (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are in App Store and Google Play review.
+I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services, integrations and platform migrations for 15 retail and corporate brands (about 3M monthly visits). Today I build and run my own products under kahraman.pro: SetupBook (https://setupbook.io), flawpin (https://flawpin.com) and Market Hours (https://markethours.live) are live on the web, and SetupBook and Market Hours are also on Google Play. Their iPhone apps and three more mobile apps (PreChart, Passport AI and English Vocabulary) are in store review.
 
 I am not tied to one language or framework. I pick the tools that fit the job, use AI every day to build faster, and check and test everything myself.
 
@@ -114,7 +115,7 @@ const project = (slug: string) => {
   const images = projectImages(p);
   return `# ${p.name}: ${p.kind}
 
-Page: ${url(`/work/${p.slug}`)}${p.link ? `\nWebsite: ${p.link.href}` : ""}
+Page: ${url(`/work/${p.slug}`)}${p.link ? `\nWebsite: ${p.link.href}` : ""}${STORE_LINKS[p.slug]?.googlePlay ? `\nGoogle Play: ${STORE_LINKS[p.slug].googlePlay}` : ""}
 
 ${p.summary}${p.credit ? `\n\n${p.credit}` : ""}
 

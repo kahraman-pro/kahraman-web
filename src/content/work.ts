@@ -82,14 +82,14 @@ export const projects: Project[] = [
     approach:
       "The web app uses Next.js and TypeScript on Firebase and Google Cloud. The iPhone and Android apps use React Native and the same data. Every number comes from one set of tested functions: P&L, R, win rate, profit factor, expectancy and drawdown. Trades sync read-only from 16 platforms, such as MetaTrader, cTrader, Interactive Brokers, Binance and Bybit, and SetupBook never places an order. Setup AI runs on the Gemini API and answers only from the user's own trades: a weekly review, a review of one trade and the habits that cost the most. Plans are paid through Paddle on the web and through the App Store and Google Play in the apps.",
     outcome:
-      "SetupBook is live at setupbook.io in 9 languages. It has a dashboard, a trades table, a P&L calendar, analytics, a journal, a playbook, backtesting, trade replay, prop firm tracking and Setup AI. The free plan has unlimited trades and accounts. The iPhone and Android apps are in App Store and Google Play review.",
+      "SetupBook is live at setupbook.io in 9 languages. It has a dashboard, a trades table, a P&L calendar, analytics, a journal, a playbook, backtesting, trade replay, prop firm tracking and Setup AI. The free plan has unlimited trades and accounts. The Android app is on Google Play, and the iPhone app is in App Store review.",
     markers: ["MADE BY KAHRAMAN.PRO", "AI COACH ON YOUR OWN TRADES", "16 BROKER PLATFORMS", "9 LANGUAGES"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "Web, iOS and Android" },
       { label: "Built with", value: "Next.js, React Native, TypeScript, Firebase, Gemini API, Paddle" },
       { label: "Made by", value: MADE_BY },
-      { label: "Status", value: "Web live, apps in store review" },
+      { label: "Status", value: "Web and Android live, iOS in review" },
     ],
     link: { href: "https://setupbook.io", label: "setupbook.io" },
     app: { category: "FinanceApplication", os: ["Web", "iOS", "Android"] },
@@ -144,7 +144,7 @@ export const projects: Project[] = [
       },
       {
         q: "Where can I use SetupBook?",
-        a: "On the web at setupbook.io, in 9 languages. The iPhone and Android apps are in App Store and Google Play review.",
+        a: "On the web at setupbook.io, in 9 languages, and on Android from Google Play. The iPhone app is in App Store review.",
       },
     ],
   },
@@ -226,7 +226,7 @@ export const projects: Project[] = [
     kind: "Market clock, web and mobile",
     year: "2026",
     metaDescription:
-      "Market Hours: a live world map and 24-hour clock of open stock exchanges and forex sessions, with alarms. Web live, app in store review.",
+      "Market Hours: a live world map and 24-hour clock of open stock exchanges and forex sessions, with alarms. Live on the web and on Google Play.",
     summary:
       "A live world map and 24-hour clock that shows which stock exchanges and forex sessions are open now. The mobile app adds alarms before each open and an economic calendar.",
     credit: "Market Hours is made by kahraman.pro. I designed and built the website and the app alone.",
@@ -238,14 +238,14 @@ export const projects: Project[] = [
     approach:
       "I wrote the same market rules twice: a Next.js website with a live day and night map, and a Flutter app for iPhone, iPad and Android. Opening hours are saved in each exchange's own time zone, so daylight saving time works on its own. Holiday and half-day calendars come from a generated data set. In the app, alarms work in the background and ring on time or up to an hour early, only on trading days, with 22 sounds.",
     outcome:
-      "The website is live at markethours.live in 25 languages. It covers the four forex sessions and nine stock exchanges, from NYSE and LSE to TSE, HKEX and BIST. The app, Market Hours: Forex & Stocks, adds alarms, an economic calendar with countdowns, home screen widgets and a desk mode for a phone or tablet turned on its side. It is in App Store and Google Play review.",
+      "The website is live at markethours.live in 25 languages. It covers the four forex sessions and nine stock exchanges, from NYSE and LSE to TSE, HKEX and BIST. The app, Market Hours: Forex & Stocks, adds alarms, an economic calendar with countdowns, home screen widgets and a desk mode for a phone or tablet turned on its side. The Android app is on Google Play, and the iPhone and iPad app is in App Store review.",
     markers: ["DAYLIGHT SAVING TIME BUILT IN", "ALARMS BEFORE EVERY OPEN", "LIVE DAY AND NIGHT MAP"],
     facts: [
       { label: "Year", value: "2026" },
       { label: "Platforms", value: "Web, iOS, iPadOS and Android" },
       { label: "Built with", value: "Next.js, Flutter, Firebase, RevenueCat" },
       { label: "Made by", value: MADE_BY },
-      { label: "Status", value: "Web live, app in store review" },
+      { label: "Status", value: "Web and Android live, iOS in review" },
     ],
     link: { href: "https://markethours.live", label: "markethours.live" },
     app: { category: "FinanceApplication", os: ["Web", "iOS", "iPadOS", "Android"] },

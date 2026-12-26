@@ -70,8 +70,8 @@ export default function Home() {
             <div className="max-w-[44ch]">
               <h2 className={h2}>Products I build and run.</h2>
               <p className={`${headP} mt-5`}>
-                I design, build and run these myself under kahraman.pro. Three are live on the web, and five mobile apps are in
-                App Store and Google Play review.
+                I design, build and run these myself under kahraman.pro. Three are live on the web, and SetupBook and
+                Market Hours are also on Google Play. Their iPhone apps and three more mobile apps are in store review.
               </p>
             </div>
             <Link className={`${linkUnderline} text-[0.95rem] font-medium`} href="/work">See all my work.</Link>
@@ -142,7 +142,8 @@ export default function Home() {
                 I have built software professionally since 2021. At an agency in Istanbul I worked on stores, backend services,
                 integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
                 Today I build and run my own products under kahraman.pro: SetupBook, flawpin and Market Hours are live on the
-                web, and five mobile apps are in App Store and Google Play review.
+                web, and SetupBook and Market Hours are also on Google Play. Their iPhone apps and three more mobile apps are
+                in store review.
               </p>
               <p className="mb-0">
                 I work alone, so you talk to me directly and I do the work myself. No account managers, no handoffs.

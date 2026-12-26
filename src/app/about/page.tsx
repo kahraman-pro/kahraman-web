@@ -29,8 +29,9 @@ export default function AboutPage() {
             integrations and platform migrations for 15 retail and corporate brands, with about 3M monthly visits in total.
             Today I build and run my own products under kahraman.pro: <Link className={linkUnderline} href="/work/setupbook">SetupBook</Link>,{" "}
             <Link className={linkUnderline} href="/work/flawpin">flawpin</Link> and{" "}
-            <Link className={linkUnderline} href="/work/market-hours">Market Hours</Link> are live on the web, and five mobile apps
-            (SetupBook, Market Hours, PreChart, Passport AI and English Vocabulary) are in App Store and Google Play review.
+            <Link className={linkUnderline} href="/work/market-hours">Market Hours</Link> are live on the web, and SetupBook and
+            Market Hours are also on Google Play. Their iPhone apps and three more mobile apps (PreChart, Passport AI and
+            English Vocabulary) are in store review.
           </p>
           <p className="mb-4">
             I am not tied to one language or framework. I pick the tools that fit your job and your team, and I use AI every

@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<!-- A postcard from Izmir. 2048x1152 at 2x = 4096x2304. On desktop Google Play shows only a
+     392px tall strip from the middle: y=316..832 at 1556px wide, y=365..783 at 1920px wide.
+     Text, postmark and landmarks must stay inside it. Phones can show more of the sky and the sea. -->
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600&display=block" rel="stylesheet">
+<style>
+@font-face{font-family:"Young Serif";src:url("../../../src/app/fonts/YoungSerif-Regular.ttf")}
+html,body{margin:0}
+body{position:relative;width:2048px;height:1152px;overflow:hidden;background:#eceff3;color:#1c2f6e}
+.scene{position:absolute;inset:0}
+.text{position:absolute;left:150px;top:392px}
+h1{margin:0;font:400 108px/1.0 "Young Serif",Georgia,serif;letter-spacing:-.024em}
+p{margin:8px 0 0 4px;font:400 38px/1.3 "Schibsted Grotesk",sans-serif;letter-spacing:-.005em}
+.pm{position:absolute;left:1330px;top:380px;width:340px;color:#c23a2b;opacity:.86;transform:rotate(-12deg)}
+</style>
+<svg class="scene" width="2048" height="1152" viewBox="0 0 2048 1152"></svg>
+<div class="text"><h1>Hello from İzmir.</h1><p>I’m Mustafa, and I make these apps.</p></div>
+<svg class="pm" viewBox="0 0 210 140"><defs><path id="t" d="M101 70A44 44 0 0 1 189 70"/><path id="b" d="M93 70A52 52 0 0 0 197 70"/></defs>
+<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="145" cy="70" r="62" stroke-width="3"/><circle cx="145" cy="70" r="33" stroke-width="1.5"/>
+<g stroke-width="2.5"><path d="M8 46q9-7 18 0t18 0t18 0t18 0"/><path d="M8 58q9-7 18 0t18 0t18 0t18 0"/><path d="M8 70q9-7 18 0t18 0t18 0t18 0"/><path d="M8 82q9-7 18 0t18 0t18 0t18 0"/><path d="M8 94q9-7 18 0t18 0t18 0t18 0"/></g></g>
+<g fill="currentColor" font-family="Schibsted Grotesk" font-weight="600" letter-spacing="1.6" text-anchor="middle"><text font-size="11.5"><textPath href="#t" startOffset="50%">İZMİR · TÜRKİYE</textPath></text><text font-size="12.5"><textPath href="#b" startOffset="50%">UTC+3</textPath></text></g>
+<g transform="translate(127 58) scale(.14)" fill="none" stroke="currentColor" stroke-width="25"><path d="M12.5 174V12L77 104L140.5 12V174"/><path d="M140.5 118L250 12"/><path d="M178 82L262 174"/></g></svg>
+<script>
+(()=>{
+  const Q=860, G=Q-8; // waterline and quay level
+  const ink="#1c2f6e", sky="#eceff3", hill="#dbe1ec", far="#c3ccdf", mid="#a3b0cd", near="#7486b3";
+  const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  const P=(d,f)=>`<path d="${d}" fill="${f}"/>`;
+  const UP=85; // the land is drawn for Q and then lifted by UP
+  const L=(d,s,w,o="")=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${o}/>`;
+  const at=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+  const wins=(x,y,w,h,c,r,f,ww,wh)=>{let o="";for(let i=0;i<c;i++)for(let j=0;j<r;j++)o+=R((x+w/c*(i+.5)-ww/2).toFixed(1),(y+h/r*(j+.5)-wh/2).toFixed(1),ww,wh,f);return o};
+  let g="";
+
+  g+=`<g transform="translate(0 ${-UP})">`;
+  // hills around the gulf
+  g+=P(`M0 ${Q}V744C90 734 170 728 270 718S470 710 560 728S800 776 960 780S1300 752 1440 738S1640 634 1760 632S1960 676 2048 690V${Q}Z`,hill);
+
+  // Balcova cable car up the right hill
+  g+=L("M1480 722Q1606 692 1728 612",mid,2.6)+R(1712,606,46,30,mid)+P("M1706 608L1735 592L1764 608Z",mid)+L("M1574 780V682M1564 684H1584",mid,4);
+  for(const [x,y] of[[1494,715],[1640,664]])g+=L(`M${x} ${y}v13`,mid,2.6)+`<rect x="${x-14}" y="${y+12}" width="28" height="23" rx="6" fill="${near}"/>`+R(x-9,y+17,7.5,8,sky)+R(x+1.5,y+17,7.5,8,sky);
+
+  // Kadifekale: houses climbing the slope, the long wall and its round towers, the flag
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const top=x=>x<560?722+Math.pow((x-400)/160,2)*8:732+(x-560)*.2;
+  for(let row=0;row<4;row++)for(let x=236;x<860;x+=26){const w=16+rnd()*12,h=13+rnd()*11,y=top(x)+20+row*24+rnd()*8;
+    if(y<Q-70)g+=R(x.toFixed(1),(y-h).toFixed(1),w.toFixed(1),(h+10).toFixed(1),row%2?far:"#cdd5e4")+R((x+w/2-1.5).toFixed(1),(y-h+5).toFixed(1),3,4,sky)}
+  g+=`<g transform="translate(0 42)">`;
+  let w="M300 690V660";for(let x=300;x<520;x+=11)w+="h6v-6h5v6";g+=P(w+"V692Z",mid);
+  for(const [x,h] of[[290,44],[352,38],[424,50],[506,42]]){g+=R(x,694-h,24,h,mid);for(let i=0;i<3;i++)g+=R(x+i*9.5,688-h,5,7,mid)}
+  g+=L("M436 646V604",mid,3)+P("M437 604H467V623H437Z",mid);
+  g+="</g>";
+
+  // Bayrakli: the Folkart twins and the towers beside them
+  const folk=(x,f)=>P(`M${x} ${Q}C${x+7} ${Q-90} ${x+7} ${Q-170} ${x} ${Q-262}L${x+46} ${Q-274}C${x+39} ${Q-170} ${x+39} ${Q-90} ${x+46} ${Q}Z`,f)+wins(x+8,Q-250,30,240,3,20,sky,5,5);
+  g+=R(1748,Q-150,44,150,far)+wins(1750,Q-142,40,130,4,11,sky,4,5)+P(`M1806 ${Q}V${Q-196}L1838 ${Q-212}V${Q}Z`,far)+wins(1808,Q-186,28,176,3,15,sky,4,5);
+  g+=folk(1864,mid)+folk(1936,mid)+R(1996,Q-128,52,128,far)+wins(1998,Q-120,50,110,4,9,sky,5,5);
+  // the Hilton slab behind the Kordon
+  g+=R(846,Q-186,50,186,far)+R(857,Q-195,28,11,far)+wins(849,Q-178,44,166,5,15,sky,4,5);
+
+  // Asansor: brick tower on the cliff, balcony bridge, low domed cap
+  g+=`<g transform="translate(0 ${Q}) scale(.68) translate(0 ${-Q})">`;
+  g+=P(`M0 ${Q}V690L58 684L96 706L112 760L122 ${Q}Z`,mid)+R(0,640,44,50,mid)+R(44,654,34,34,mid)+wins(2,648,40,38,3,2,sky,6,9)+wins(47,660,28,22,2,1,sky,6,9);
+  g+=P(`M150 ${Q}L158 676H206L214 ${Q}Z`,near)+R(156,622,52,56,near)+R(150,616,64,8,near)+P("M154 616C156 600 170 592 182 590C194 592 208 600 210 616Z",near)+L("M182 590V570",near,3);
+  g+=R(70,674,156,8,near)+R(70,656,156,4,near);for(let x=72;x<226;x+=9)g+=R(x,656,3,20,near);
+  g+=P("M176 652v-12a6 6 0 0 1 12 0v12Z",sky);for(const y of[708,744,780,816])g+=R(170,y,7,13,sky)+R(187,y,7,13,sky);
+  g+="</g>";
+
+  // Kordon: apartment blocks with long balconies
+  const flat=(x,w,h)=>{let o=R(x,Q-h,w,h,near);for(let y=Q-h+10;y<Q-28;y+=19)o+=wins(x+4,y,w-8,10,Math.round(w/16),1,sky,8,9)+R(x-3,y+11,w+6,2.5,near);return o+R(x+w*.3,Q-h-8,w*.25,8,near)};
+  [[232,66,92],[302,56,116],[362,74,100],[440,58,126],[502,72,104],[578,60,120],[642,76,96],[722,58,122],[784,68,102],[896,62,112],[962,72,96]].forEach(a=>g+=flat(...a));
+
+  // Konak pier: the ferry terminal with its tall sloped roof
+  g+=R(1612,Q-46,150,46,near)+wins(1616,Q-38,142,20,11,1,sky,8,13)+P(`M1602 ${Q-46}L1620 ${Q-62}H1754L1772 ${Q-46}Z`,near)+P(`M1652 ${Q-62}L1668 ${Q-108}H1706L1722 ${Q-62}Z`,near)+R(1664,Q-114,46,8,near);
+
+  // Ephesus: the two-storey front of the Library of Celsus
+  {let c=R(-94,-8,188,8,near)+R(-88,-15,176,8,near)+R(-80,-78,160,64,mid)+R(-76,-138,152,56,mid);
+   for(const [x,w,h] of[[0,20,42],[-40,14,34],[40,14,34]])c+=R(x-w/2,-15-h,w,h,sky);
+   for(const x of[-40,0,40])c+=R(x-6,-122,12,24,sky);
+   for(const x of[-78,-59,-26,-15,9.5,20.5,53.500,72.500])c+=R(x,-72,5.500,58,near)+R(x-1.5,-74,8.500,4,near)+R(x-1.5,-17,8.500,4,near);
+   for(const x of[-84,-32,3.500+0,48])c+=R(x,-82,x===-32||x===3.5?30:36,9,near);
+   c+=R(-82,-80,164,4,near);
+   for(const x of[-68,-46,-24,18.5,40.500,62.500])c+=R(x,-130,5.500,50,near)+R(x-1.5,-132,8.500,4,near);
+   c+=R(-74,-138,40,7,near)+R(-30,-138,60,7,near)+R(34,-138,40,7,near)+P("M-32 -138L0 -158L32 -138Z",near)+P("M-74 -138Q-54 -160 -34 -138ZM34 -138Q54 -160 74 -138Z",near);
+   g+=at(1508,G,.98,c);}
+
+  g+=R(0,G,2048,10,ink);
+
+  // date palms
+  const palm=(x,h,k=1)=>{let f="";const n=17;
+    for(let i=0;i<n;i++){const t=-208+i*(236/(n-1)),a=t*Math.PI/180,len=64-8*Math.abs(Math.sin(a))+(i%2?0:-9),drop=8+14*Math.abs(Math.cos(a));
+      const ex=Math.cos(a)*len,ey=Math.sin(a)*len+drop,cx=Math.cos(a)*len*.55,cy=Math.sin(a)*len*.95-4;
+      const pt=u=>[2*u*(1-u)*cx+u*u*ex,2*u*(1-u)*cy+u*u*ey];let up="",dn="";
+      for(let j=1;j<=7;j++){const u=j/8,[px,py]=pt(u),[qx,qy]=pt(u+.1),dx=qx-px,dy=qy-py,m=Math.hypot(dx,dy)||1,w=8.5*Math.sin(Math.PI*Math.pow(u,.8));
+        const nx=-dy/m,ny=dx/m,fx=dx/m*8,fy=dy/m*8;up+=`L${(px+nx*2).toFixed(1)} ${(py+ny*2).toFixed(1)}L${(px+nx*w+fx).toFixed(1)} ${(py+ny*w+fy).toFixed(1)}`;dn=`L${(px-nx*w+fx).toFixed(1)} ${(py-ny*w+fy).toFixed(1)}L${(px-nx*2).toFixed(1)} ${(py-ny*2).toFixed(1)}`+dn}
+      f+=`<path d="M0 0${up}L${ex.toFixed(1)} ${ey.toFixed(1)}${dn}Z"/>`}
+    return at(x,G-h,k,`<g fill="${ink}">${f}<ellipse cy="6" rx="8" ry="12"/><path d="M-4.500 4L-6.500 ${h/k-6}L-9 ${h/k}H9L6.500 ${h/k-6}L4.500 4Z"/></g>`)};
+  [[270,74,.56],[420,64,.5],[562,78,.58],[716,64,.5],[868,76,.56],[1102,132,.78],[1800,68,.54],[1912,80,.6]].forEach(a=>g+=palm(...a));
+  g+=palm(1346,112,.7);
+
+  // Konak clock tower, proportions taken from photographs: cross-shaped fountain base with small domes,
+  // open colonnade, tall slim shaft, clock block, open lantern, crenellated crown on every tier.
+  const hole=(x,y,w,h)=>{const a=w/2;return `<path d="M${x-a*.82} ${y}V${y-h+w*.95}C${x-a*1.25} ${y-h+w*.6} ${x-a*.7} ${y-h+w*.12} ${x} ${y-h}C${x+a*.7} ${y-h+w*.12} ${x+a*1.25} ${y-h+w*.6} ${x+a*.82} ${y-h+w*.95}V${y}Z"/>`};
+  const B=(x1,x2,y1,y2)=>`<rect x="${x1}" y="${-y2}" width="${x2-x1}" height="${y2-y1}"/>`;
+  const crown=(hw,y,n,s=1)=>{let o="";for(let i=0;i<n;i++){const x=-hw+2*hw*i/(n-1);o+=`<path d="M${x-3.4*s} ${-y+1}V${-y-4*s}Q${x-4.6*s} ${-y-8*s} ${x} ${-y-11*s}Q${x+4.6*s} ${-y-8*s} ${x+3.4*s} ${-y-4*s}V${-y+1}Z"/>`}return o};
+  let solid=`<path d="M-160 0V-9H-148V-17H-136V-25H-124V-33H124V-25H136V-17H148V-9H160V0Z"/>`
+    +B(-52,52,32,150)+B(-106,-50,32,150)+B(50,106,32,150)
+    +B(-109,-94,98,104)+B(94,109,98,104)+B(-109,-94,50,57)+B(94,109,50,57)
+    +B(-114,114,148,156)+crown(111,155,19,.8)
+    +`<path d="M-104 -154C-104 -172 -92 -179 -82 -182C-72 -179 -60 -172 -60 -154ZM104 -154C104 -172 92 -179 82 -182C72 -179 60 -172 60 -154Z"/>`+B(-83.3,-80.7,180,194)+B(80.7,83.3,180,194)
+    +B(-76,76,152,176)+B(-72,72,174,262)+B(-78,78,260,268)+crown(75,267,17,.8)
+    +B(-33,33,260,422)+B(-36,36,330,335)+`<path d="M-33 -414L-40 -434H40L33 -414Z"/>`+B(-40,40,432,484)+B(-45,45,482,489)+crown(42,488,9,.75)
+    +B(-23,23,488,534)+B(-27,27,532,538)+`<path d="M-24 -536C-24 -552 -10 -559 0 -564C10 -559 24 -552 24 -536Z"/>`+B(-1.5,1.5,560,588)+`<circle cy="-571" r="3.6"/>`;
+  let cut=hole(0,-32,36,92)+hole(-76,-52,37,82)+hole(76,-52,37,82);
+  for(let i=-3;i<=3;i++)cut+=hole(i*19.6,-181,14,68);
+  for(let i=-1;i<=1;i++)cut+=hole(i*14,-493,9,34);
+  cut+=hole(0,-344,13,36)+`<circle cy="-458" r="17"/>`;
+  let fine=`<path d="M-114 -152H114M-78 -264H78M-45 -485.500H45" stroke="${sky}" stroke-width="1.5" opacity=".5"/>`;
+  fine+=`<circle cy="-458" r="14" fill="none" stroke="${ink}" stroke-width="1.8"/><path d="M0 -458V-468M0 -458L-6.5 -463" stroke="${ink}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  g+=`<defs><mask id="tw" maskUnits="userSpaceOnUse" x="-170" y="-600" width="340" height="610"><g fill="#fff">${solid}</g><g fill="#000">${cut}</g></mask></defs>`;
+  g+=at(1226,G,.67,`<rect x="-170" y="-600" width="340" height="610" fill="${ink}" mask="url(#tw)"/>${fine}`);
+
+  // sea; the crests repeat the wave of the postmark
+  const crest=(y,a,l,x0)=>{let d=`M${x0} ${y}q${l/4} ${-a} ${l/2} 0`;for(let x=x0+l/2;x<2048+l;x+=l/2)d+=`t${l/2} 0`;return d+`V1152H${x0}Z`};
+  g+="</g>";
+  g+=R(0,Q-UP+2,2048,400,"#a4b1cf");
+  for(const [x,y,n] of[[60,796,4],[330,812,3],[800,794,3],[960,812,4],[1300,796,4],[1600,812,4],[1930,796,3]])g+=L(`M${x} ${y}q9 -6 18 0${"t18 0".repeat(n)}`,sky,3.5,'opacity=".85"');
+
+  // the old white gulf ferry, bow to the right
+  g+=at(620,822,.86,P("M-122 -34C-60 -30 40 -30 136 -46C130 -26 122 -12 112 2H-108C-118 -8 -122 -20 -122 -34Z","#fcfcfb")+P("M-117 -14H122Q117 -6 112 2H-108Q-114 -6 -117 -14Z",ink)
+    +P("M-110 -33V-56H92V-40Q0 -31 -110 -33Z","#fcfcfb")+R(-114,-59,212,4,ink)+R(-84,-80,140,22,"#fcfcfb")+R(-90,-83,154,4,ink)+R(22,-98,32,16,"#fcfcfb")+R(18,-101,40,4,ink)
+    +wins(-106,-53,192,14,14,1,ink,7,9)+wins(-80,-77,96,14,8,1,ink,7,8)+wins(24,-96,28,12,3,1,ink,6,7)
+    +P("M-34 -83L-30 -114H-8L-6 -83Z",ink)+P("M-31.2 -105L-30.4 -111H-7.8L-7.4 -105Z","#c23a2b")+L("M70 -59V-124",ink,1.8)+L("M-112 -59V-78",ink,2)+P("M-112 -78H-130V-67H-112Z","#c23a2b"));
+  // a sailing boat in the distance
+  g+=at(1846,812,.78,P("M-30 -8H34L24 4H-20Z",ink)+P("M2 -14V-86L34 -14Z","#fcfcfb")+P("M-3 -14V-74L-26 -14Z","#fcfcfb")+L("M0 -8V-90",ink,2.4));
+
+  g+=P(crest(846,14,150,-40),"#6377a9")+P(crest(916,18,190,-110),"#3a4d88")+P(crest(1004,20,230,-60),ink);
+
+  // gulls
+  const gull=(x,y,k,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-46 -12C-34 -24 -16 -22 -4 -5C0 -8 6 -8 10 -4C20 -22 36 -28 50 -20C36 -18 24 -8 15 5C10 12 -2 13 -9 7C-16 -8 -30 -15 -46 -12Z" fill="#fcfcfb" stroke="${ink}" stroke-width="${2.6/k}" stroke-linejoin="round"/><path d="M-46 -12C-41 -17 -36 -19 -30 -19.500L-34 -14ZM50 -20C45 -23 40 -24 35 -23L40 -18Z" fill="${ink}"/></g>`;
+  g+=gull(1010,560,.62,-6)+gull(1130,520,.5,6)+gull(1300,560,.5,8)+gull(1800,440,.72,-6)+gull(1900,390,.52,6);
+  // high gulls, only where the full image is shown
+  g+=gull(560,210,1.05,-8)+gull(710,150,.7,6)+gull(1180,250,.8,-4)+gull(1560,170,.95,6)+gull(1690,240,.6,-6)+gull(330,280,.6,4);
+  document.querySelector(".scene").innerHTML=g;
+})();
+</script></html>

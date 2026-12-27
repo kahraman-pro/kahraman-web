@@ -13,24 +13,40 @@ const app: App = {
   project: 'prechart',
   name: 'PreChart',
   platforms: 'iOS and Android',
-  updated: '2026-12-16',
+  updated: '2026-12-27',
 };
 
 app.privacy = [
   privacyIntro(app, 'PreChart reads a screenshot of your own chart and draws the analysis on top of it. Because the chart image is sent to an AI service, this policy explains exactly when that happens and what is kept.'),
   {
     heading: 'Your charts',
-    body: `**Your charts stay on your phone.** The original screenshot, the analysis result and your chat with the app are saved on your device only, in the app's storage. We don't keep a cloud copy of them, and they stay until you delete them.
+    body: `**Your charts stay on your phone unless you turn on cloud history.** The chart image you analyzed, the analysis result and your chat with the app are saved on your device, in the app's storage, until you delete them. We keep a copy on our server only if you turn on cloud history, described below. It is off by default.
 
 **The chart is read on your phone first.** Before anything is sent, the app reads the symbol, timeframe and price axis on the device with Google's ML Kit text recognition, and calculates the price scale itself. You confirm or correct that reading. Image information such as location (EXIF) is removed from the copy that is prepared for analysis.
 
-**The image is sent for analysis only with your consent.** When you ask for an analysis, a reduced copy (at most 1600 pixels on its longest side) of the image you approved, after your crop and any areas you hid, is sent to our server function and from there to Google's Gemini API, which returns the levels, zones and scenarios. If you add charts of other timeframes, those images are sent the same way. The app asks for your explicit permission on a consent screen before the first analysis. Images are processed in memory to produce the answer and are **not stored** by us afterwards; our servers don't write them to logs.
+**The image is sent for analysis only with your consent.** When you ask for an analysis, a reduced copy (at most 1600 pixels on its longest side) of the image you approved, after your crop and any areas you hid, is sent to our server function and from there to Google's Gemini API, which returns the levels, zones and scenarios. If you add charts of other timeframes, those images are sent the same way. The app asks for your explicit permission on a consent screen before the first analysis. To produce the answer, images are processed in memory and are **not stored** by us afterwards; our servers don't write them to logs. A copy is stored on our server only if you use cloud history.
 
-**What goes with the image.** The symbol, timeframe and market you confirmed, the analysis style, tone and language you chose, your own checklist rules, and your trader profile if you filled it in (trading style, direction preference and your note). When you chat about a chart, the app sends the analysis, the conversation so far, your message, the prices of the levels and any levels you drew. These are used only to produce that answer and aren't stored on our servers.
+**What goes with the image.** The symbol, timeframe and market you confirmed, the analysis style, tone and language you chose, your own checklist rules, and your trader profile if you filled it in (trading style, direction preference and your note). When you chat about a chart, the app sends the analysis, the conversation so far, your message, the prices of the levels and any levels you drew. These are used only to produce that answer and aren't stored on our servers, except for the analyses and chats you save with cloud history.
 
-**You can withdraw consent** at any time in **Settings › Data and privacy**. New analyses are then unavailable, and your history stays on your device.
+**You can withdraw consent** at any time in **Settings › Data and privacy**. New analyses are then unavailable, and your existing history is kept. Cloud history has its own switch on the same screen.
 
 **Hide what is private.** The crop screen lets you cut the picture down and cover details such as an account number, balance or name before it is sent. Please do that: anything left visible in the image is sent to the AI service. For the same reason, don't put personal details in your profile note or chat messages.`,
+  },
+  {
+    heading: 'Cloud history (optional)',
+    body: `Cloud history saves your analyses to your PreChart account, so you can see them on every phone you sign in on. It is available in app versions that show **Cloud history** in **Settings › Data and privacy**, and it needs a linked account (Apple, Google or email).
+
+**Nothing is saved to the cloud until you turn it on.** The app asks you to confirm first. The choice applies to your account: another phone that signs in to the same account saves its new analyses there too.
+
+**What is stored.** For each analysis: the chart image you approved (after your crop, with the areas you hid covered and without location information), the symbol, timeframe, price scale and analysis result, your tags, the outcome you marked, the chat about it with your ratings, and the dates. Anything still visible in the image or written in the chat is stored with it.
+
+**Analyses made before you turned it on** stay on your phone only, unless you choose to add them. The app asks about them separately.
+
+**What is not stored there.** Your trade journal, watchlist, rules, trader profile and preferences are not part of cloud history.
+
+**Who can see it.** Anyone signed in to your account can see the history saved in it, so don't share your sign-in details. We use this data only to show your history on your phones, and we don't look at it unless it is needed for support or operations. It is not used to train AI models.
+
+**Turning it off or deleting.** Turning cloud history off deletes the copy on our server; analyses already on your phones stay there. Deleting an analysis removes it from our server and from your other phones the next time they connect. If you delete while offline, the server copy is deleted when your phone is back online. When you sign out, analyses that are saved to your account are removed from that phone and come back when you sign in again.`,
   },
   {
     heading: 'Other data we collect',
@@ -60,9 +76,9 @@ The app has no advertising. Camera and photo library access are used only when y
   },
   {
     heading: 'What stays on your device',
-    body: `These features work on your phone, and their data is stored only there. We don't receive it or back it up:
+    body: `These features work on your phone, and their data is stored only there. Apart from the uses named here, we don't receive it or back it up:
 
-- your analysis history, charts and chats, tags and the outcomes you mark;
+- your analysis history, charts and chats, tags and the outcomes you mark, unless you turn on cloud history;
 - the trade journal and paper trades, including trades you import or export as CSV;
 - your watchlist (only the symbols are sent to our server to get prices);
 - statistics and coaching, calculated on the device from your history and journal;
@@ -75,6 +91,7 @@ The app has no advertising. Camera and photo library access are used only when y
   {
     heading: 'How we use it',
     body: `- To produce the analysis and answer your questions about a chart.
+- To save your history to your account and show it on your phones, if you turn on cloud history.
 - To show live prices and send the price alerts you set.
 - To manage your credits and your plan's allowance, and keep the service secure.
 - To verify your subscription and purchases and give you access to Pro.
@@ -82,23 +99,24 @@ The app has no advertising. Camera and photo library access are used only when y
 - To answer your support requests.`,
   },
   legalBasesSection([
-    `**Contract** — to provide the service you asked for: the analysis, chat, live prices, price alerts, your plan and credits, as described in the [terms](${docPath('terms', app)}).`,
+    `**Contract** — to provide the service you asked for: the analysis, chat, live prices, price alerts, cloud history if you turn it on, your plan and credits, as described in the [terms](${docPath('terms', app)}).`,
     '**Explicit consent** — for sending your chart image to the AI service. You give it on the in-app consent screen and can withdraw it in Settings › Data and privacy.',
     '**Consent** — for push notifications, which you can turn off in the app or in your device settings.',
     '**Legitimate interests** — to keep the service secure, prevent abuse, measure stability and costs, improve the app and answer support requests. You can object at any time.',
     '**Legal obligation** — to keep purchase records required by tax and accounting law and to answer lawful requests.',
   ]),
-  noSelling('- We don\'t store your chart images, and Google processes them under its paid Gemini API terms, which don\'t allow it to use them to train its models.'),
+  noSelling('- We don\'t store your chart images unless you turn on cloud history, and we never use them to train AI models. Google processes the images sent for analysis under its paid Gemini API terms, which don\'t allow it to use them to train its models.'),
   processorsSection([
-    { name: 'Google Gemini API', role: 'reads the chart image you approve and produces the analysis and chat answers; the image is not stored by us', data: 'Google LLC' },
-    { name: 'Google Firebase / Google Cloud', role: 'sign-in (Authentication), database for usage counters, credits, price alerts, device tokens, reports and support requests (Cloud Firestore), server functions (Cloud Functions), push notifications (Cloud Messaging), App Check, Remote Config, Analytics and Crashlytics', data: 'Google LLC / Google Ireland Ltd.' },
+    { name: 'Google Gemini API', role: 'reads the chart image you approve and produces the analysis and chat answers', data: 'Google LLC' },
+    { name: 'Google Firebase / Google Cloud', role: 'sign-in (Authentication), database for usage counters, credits, price alerts, device tokens, reports, support requests and, if you turn it on, your cloud history (Cloud Firestore), server functions (Cloud Functions), push notifications (Cloud Messaging), App Check, Remote Config, Analytics and Crashlytics', data: 'Google LLC / Google Ireland Ltd.' },
     { name: 'RevenueCat', role: 'manages subscriptions, credit pack purchases and plan status', data: 'RevenueCat, Inc., USA' },
     { name: 'Apple and Google', role: 'sign-in with Apple or Google if you link an account, delivery of push notifications, and payment for plans and credit packs bought in the App Store or Google Play' },
   ], 'Live crypto prices come from **Binance**\'s public market data API. Our server asks it only for the price of a symbol; no data about you is sent to it.'),
   transfersSection('Our server functions and database are hosted by Google Cloud in the European Union (Belgium, europe-west1). The chart image you send is processed by Google\'s Gemini API, and Firebase and RevenueCat may process data in the United States and other countries where they operate.'),
   {
     heading: 'How long we keep it',
-    body: `- **Chart images, analyses, chats and everything else on your device**: until you delete them or the app. We don't keep the image on our servers after the answer is produced.
+    body: `- **Chart images, analyses, chats and everything else on your device**: until you delete them or the app. Without cloud history, we don't keep the image on our servers after the answer is produced.
+- **Cloud history** (if you turn it on): until you delete the analyses, turn cloud history off or delete your account. The server copy is then deleted right away; with a large history this can take a few minutes.
 - **Usage counters, plan records and credit balance**: until you delete your account.
 - **Price alerts**: until you delete them or your account. Alerts that have triggered stay in your list until you delete them.
 - **Push tokens**: until you turn price alert notifications off, the token stops working, or you delete your account.
@@ -107,7 +125,7 @@ The app has no advertising. Camera and photo library access are used only when y
 - **Analytics and crash logs**: for the standard retention period of Firebase.
 - **Server logs**: up to 30 days.`,
   },
-  rightsSection(app, `In the app you can export your analyses as a file and delete them in **Settings › Data and privacy**, delete price alerts in **My alerts**, and delete your account in **Settings › Account › Delete account** ([how](${docPath('delete-account', app)})). To get a copy of the data we hold on our servers, or to use any other right, email us.`),
+  rightsSection(app, `In the app you can export your analyses as a file, delete them and turn cloud history on or off in **Settings › Data and privacy**, delete price alerts in **My alerts**, and delete your account in **Settings › Account › Delete account** ([how](${docPath('delete-account', app)})). To get a copy of the data we hold on our servers, or to use any other right, email us.`),
   securitySection('The AI service and price data are reached only through our server functions, which check your ID, your plan and App Check; no AI key is stored in the app, and the app can\'t read our database directly.'),
   childrenSection(18),
   {
@@ -151,7 +169,11 @@ Price alerts are checked about once a minute and sent as push notifications. Del
   },
   {
     heading: 'Your charts',
-    body: 'You keep all rights to the charts you add and to the analyses made from them. You give us a limited license to process the image you approve only to produce the answer you asked for. You confirm that you have the right to use every image you add, and that you have hidden any personal data of others that you do not want processed.',
+    body: 'You keep all rights to the charts you add and to the analyses made from them. You give us a limited license to process the image you approve only to produce the answer you asked for and, if you turn on cloud history, to store it with its analysis and chat in your account and show it on your phones. You confirm that you have the right to use every image you add, and that you have hidden any personal data of others that you do not want processed.',
+  },
+  {
+    heading: 'Cloud history',
+    body: `Cloud history is optional and saves your analyses to your account, as described in the [privacy policy](${docPath('privacy', app)}). An account can hold up to 1,000 analyses; analyses above that limit stay on your phone only. It is a convenience, not a backup service, so export anything you can't afford to lose. Turning it off or deleting your account permanently deletes the server copy.`,
   },
   acceptableUseSection([
     'send images that contain other people\'s personal data or account details without their permission',
@@ -178,10 +200,11 @@ app['delete-account'] = deletionSections(app, {
     'Tap **Delete account** and read what will be deleted.',
     'Type **DELETE** to confirm and tap **Permanently delete account**.',
   ],
-  beforeYouGo: 'Cancel an active plan in the App Store or Google Play first. Your analyses, chats and journal live on your phone only and are erased too, so export anything you want to keep (analyses in **Settings › Data and privacy › Export my data**, trades from the journal as CSV). Remaining credits are deleted with the account and can\'t be moved to another account.',
+  beforeYouGo: 'Cancel an active plan in the App Store or Google Play first. Your analyses, chats and journal are erased too, on this phone and in your cloud history, so export anything you want to keep (analyses in **Settings › Data and privacy › Export my data**, trades from the journal as CSV). Remaining credits are deleted with the account and can\'t be moved to another account.',
   deleted: [
     'Your account: the anonymous ID and, if you linked one, the email address and sign-in methods.',
     'Your usage counters (including AI usage counts), your plan records and your credit balance on our servers.',
+    'Your cloud history, if you turned it on: the analyses, chart images and chats saved on our server.',
     'Your price alerts and the push tokens of your devices.',
     'On this phone: your analysis history and chats, journal, watchlist, rules, trader profile, academy progress and settings.',
   ],
@@ -193,7 +216,7 @@ app['delete-account'] = deletionSections(app, {
     '**Other copies** you made, such as exported files or shared images, and a home screen widget\'s last content, until you delete them or the app.',
   ],
   timing: 'Deleting in the app takes effect immediately and can\'t be undone. For security, our sign-in provider may refuse to delete an account you haven\'t signed in to recently; if your account still shows as linked after deleting, sign in again and repeat, or email us. Requests by email are completed within 30 days. Uninstalling the app does not delete your account.',
-  partial: 'To remove your history but keep your account, plan and credits, delete single analyses from your history, or use **Delete all analyses** in **Settings › Data and privacy**, which clears the analysis history and chats on this phone together with the journal and watchlist. The images are not stored on our servers. Price alerts can be deleted one by one in **My alerts**.',
+  partial: 'To remove your history but keep your account, plan and credits, delete single analyses from your history, or use **Delete all analyses** in **Settings › Data and privacy**, which clears the analysis history and chats on this phone together with the journal and watchlist. If cloud history is on, deleting one analysis or all of them also deletes them from our server and your other phones. To delete only the server copy, turn **Cloud history** off on the same screen. Price alerts can be deleted one by one in **My alerts**.',
 });
 
 app.support = supportSections(app, {
@@ -210,6 +233,10 @@ app.support = supportSections(app, {
     {
       q: 'Buying credits',
       a: 'Credit packs (25, 100 or 300 credits) are one-time purchases, with or without Pro. Your plan\'s allowance is used first, then purchased credits. Purchased credits never expire, have no cash value and are tied to your PreChart account, not to your store account, so “Restore purchases” doesn\'t bring them back. If you use the app without an account, link Apple, Google or email in **Settings › Account** to keep your credits when you change phones or reinstall.',
+    },
+    {
+      q: 'Seeing my history on another phone',
+      a: 'Your analyses stay on your phone unless you turn on **Cloud history** in **Settings › Data and privacy** (if you don\'t see it, your app version doesn\'t have it yet). It needs a linked account. Once it is on, sign in to the same account on the other phone and your analyses appear there. Turning it off deletes the copy on our server and keeps the analyses on your phone.',
     },
     {
       q: 'Live prices and price alerts',
